@@ -1,0 +1,1561 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>3주차 학습 내용 정리</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3d1d0408-fe32-8030-b960-e46a20cdf993" class="page sans"><header><h1 class="page-title" dir="auto">3주차 학습 내용 정리</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><hr id="3d1d0408-fe32-8105-adc0-fa201d84fe2c" dir="auto"/><h2 id="3d1d0408-fe32-81bd-9e6d-cced1c525282" class="" dir="auto">4강 — html 구조 설계</h2><p id="3d1d0408-fe32-816e-8b14-ce39ec2f0896" class="" dir="auto">→ 3주차까지 배운 “요소”를 이제 <strong>영역으로 묶는</strong> 태그들</p><ol type="1" id="3d1d0408-fe32-812b-b4e5-c7a7705d7b74" class="numbered-list" start="1" dir="auto"><li>div vs span<blockquote id="3d1d0408-fe32-81c0-b36f-e991824e8894" class="" dir="auto">div : 여러 콘텐츠를 그룹핑, 페이지 영역(섹터)을 나눌 때<p id="3d1d0408-fe32-818b-b56d-e8a6770842da" class="" dir="auto">span : 문장 안에서 특정 부분만 묶을 때</p><p id="3d1d0408-fe32-8115-9dc8-e0ab24a4e1c0" class="" dir="auto">— 큰 덩어리 = div, 문장 일부 = span</p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-8152-acd0-fa7531f28872" class="numbered-list" start="2" dir="auto"><li>header vs footer<ol type="a" id="3d1d0408-fe32-8152-a1db-f12119ec9d88" class="numbered-list" start="1" dir="auto"><li>header : 페이지의 머리글 (제목, 소개)</li></ol><ol type="a" id="3d1d0408-fe32-8115-b087-fc53807d243c" class="numbered-list" start="2" dir="auto"><li>footer : 페이지의 바닥글 (하단 정보, 저작권)</li></ol></li></ol><ol type="1" id="3d1d0408-fe32-8138-ab46-db8ed46f2be3" class="numbered-list" start="3" dir="auto"><li>nav vs main<ol type="a" id="3d1d0408-fe32-8177-90d4-f80e6981975e" class="numbered-list" start="1" dir="auto"><li>nav : 다른 페이지로 가는 내비게이션(링크) 영역</li></ol><ol type="a" id="3d1d0408-fe32-81c8-b6b0-f40402aff4c5" class="numbered-list" start="2" dir="auto"><li>main : 페이지의 핵심 콘텐츠 영역</li></ol></li></ol><ol type="1" id="3d1d0408-fe32-8186-88d5-d38223dc43b3" class="numbered-list" start="4" dir="auto"><li>section vs article vs div<blockquote id="3d1d0408-fe32-8175-b5c6-e6926ffc468d" class="" dir="auto">section : 주제별로 구분된 의미 있는 블록<p id="3d1d0408-fe32-8199-877e-e237b1d240ce" class="" dir="auto">article : 독립적·자족적인 콘텐츠 블록</p><p id="3d1d0408-fe32-812c-897d-df61560c3312" class="" dir="auto">div : 의미 없이 그냥 묶기만 하는 그룹핑</p><p id="3d1d0408-fe32-8194-a1ba-c33aee46f508" class="" dir="auto">— ex) “나의 취미” = section, 그 안의 “음악 듣기”·“여행” = article</p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-81ab-b153-cf46f5e838a7" class="numbered-list" start="5" dir="auto"><li>aside : 본문과 관련된 부가 정보 / 보충 자료</li></ol><p id="3d1d0408-fe32-8171-a1e7-f616811516b0" class="" dir="auto">— html 문서 기본 구조 (오늘 배운 태그 전부 반영)</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="3d1d0408-fe32-8183-a7f4-e26665a1ff60" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;body&gt;
+  &lt;header&gt;...&lt;/header&gt;        // 머리글
+  &lt;nav&gt;...&lt;/nav&gt;              // 메뉴 영역
+  &lt;main&gt;                      // 핵심 콘텐츠
+    &lt;section&gt;                 // 주제별 구분
+      &lt;article&gt;...&lt;/article&gt;  // 독립적 콘텐츠
+    &lt;/section&gt;
+    &lt;aside&gt;관련 정보&lt;/aside&gt;   // 부가 정보
+  &lt;/main&gt;
+  &lt;footer&gt;...&lt;/footer&gt;        // 바닥글
+&lt;/body&gt;</code></pre><blockquote id="3d1d0408-fe32-810d-ac3c-c682a6af3c22" class="" dir="auto">영상 속 예제 : “나의 취미 / 나의 장점 / 나의 꿈”을 하나의 div로 묶어 보기</blockquote><hr id="3d1d0408-fe32-8118-bb3d-eaceb6f93f95" dir="auto"/><h2 id="3d1d0408-fe32-8115-a570-f5d75d98e2a7" class="" dir="auto">5강 — css 첫걸음</h2><p id="3d1d0408-fe32-81a7-9d01-fbd9aa65cef1" class="" dir="auto">→ html = 구조·뼈대 / css = 색상, 글자, 크기, 배경</p><p id="3d1d0408-fe32-81e3-b19a-e992749d9671" class="" dir="auto">→ codepen 화면이 html 칸 + css 칸으로 나뉜 이유</p><p id="3d1d0408-fe32-8169-9a52-e967e4827e37" class="" dir="auto">— css 기본 문법</p><pre id="3d1d0408-fe32-8161-bdcd-d7b9d4243d81" class="code code-wrap" data-notion-code-syntax="css"><code class="language-css" style="white-space:pre-wrap;word-break:break-all">h1 {                    // 선택자 = &quot;누구에게&quot;
+  color: red;           // 속성 : 값
+  font-size: 32px;      // px = 크기 단위
+}</code></pre><ol type="1" id="3d1d0408-fe32-815e-8f63-cdbff6795d74" class="numbered-list" start="1" dir="auto"><li>태그 선택자 (<code>h1</code>, <code>p</code>) → 해당 태그 <strong>전체에 일괄 적용</strong></li></ol><ol type="1" id="3d1d0408-fe32-8122-a0e0-c15d3d906591" class="numbered-list" start="2" dir="auto"><li>class 선택자 (<code>.important</code>) → <strong>특정 요소만</strong> 골라서 적용</li></ol><pre id="3d1d0408-fe32-811e-81a9-f96a339b6dff" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;p class=&quot;important&quot;&gt;이 문장만 강조&lt;/p&gt;</code></pre><pre id="3d1d0408-fe32-816e-9f09-d838a1b926f8" class="code code-wrap" data-notion-code-syntax="css"><code class="language-css" style="white-space:pre-wrap;word-break:break-all">.important {
+  color: red;
+  background-color: yellow;
+}</code></pre><blockquote id="3d1d0408-fe32-815d-bf1d-c18d102f71b2" class="" dir="auto">★ css 쪽에서 점(.)을 빼면 적용 안 됨<p id="3d1d0408-fe32-814f-846d-ef9eda3fcfb9" class="" dir="auto">★ class 이름 철자도 html과 똑같아야 함</p></blockquote><hr id="3d1d0408-fe32-810d-92ca-c9e6944c4f27" dir="auto"/><h2 id="3d1d0408-fe32-8129-b01d-c91a37dbac65" class="" dir="auto">6강 — css 박스모델</h2><p id="3d1d0408-fe32-8123-b22d-cc223aceb61d" class="" dir="auto">→ 제목, 문단, div 같은 모든 html 요소를 <strong>하나의 박스</strong>로 본다</p><ol type="1" id="3d1d0408-fe32-81d6-8b38-c3ce37586a67" class="numbered-list" start="1" dir="auto"><li>width / height : 크기</li></ol><ol type="1" id="3d1d0408-fe32-8194-82a4-cf243a74e82c" class="numbered-list" start="2" dir="auto"><li>border : 경계(테두리)</li></ol><ol type="1" id="3d1d0408-fe32-81b3-8863-d51bb3a101d5" class="numbered-list" start="3" dir="auto"><li>padding : 콘텐츠와 테두리 사이 공간 (안쪽 여백)</li></ol><ol type="1" id="3d1d0408-fe32-8147-8a3e-c3f2ca810740" class="numbered-list" start="4" dir="auto"><li>margin : 다른 요소와의 바깥쪽 거리 (※ 이번 영상은 미포함)</li></ol><pre id="3d1d0408-fe32-818c-9bfc-e68456ee8999" class="code code-wrap" data-notion-code-syntax="css"><code class="language-css" style="white-space:pre-wrap;word-break:break-all">.box {
+  width: 600px;              // 400px 등으로 바꿔보며 크기 변화 확인
+  height: 200px;
+  border: 3px solid blue;    // 테두리
+  padding: 20px;             // 안쪽 여백
+}</code></pre><blockquote id="3d1d0408-fe32-81ee-8e2f-ed7f10b743a7" class="" dir="auto">border 선 종류<p id="3d1d0408-fe32-816b-ab94-d8a1786236c5" class="" dir="auto">solid = 실선 / dashed = 긴 점선 / dotted = 점선 / double = 이중선</p></blockquote><hr id="3d1d0408-fe32-8168-b0f0-c444b5b8fe68" dir="auto"/><h2 id="3d1d0408-fe32-81e7-bcaa-d8af7b5afb62" class="" dir="auto">메인실습 — EasyQR 앱 제작</h2><h3 id="3d1d0408-fe32-81f4-8c7c-e1001ee4257f" class="" dir="auto">1차 프롬프트 — 앱 통째로 시키기 </h3><ol type="1" id="3d1d0408-fe32-81f6-b75e-ffeae4302f68" class="numbered-list" start="1" dir="auto"><li>gemini 접속</li></ol><ol type="1" id="3d1d0408-fe32-81ed-ab41-e1a50a6fd84b" class="numbered-list" start="2" dir="auto"><li>프롬프트 입력</li></ol><pre id="3d1d0408-fe32-8171-b22a-c9343be3be2d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1. qr이미지를 클립보드에서 붙여넣기(Ctrl+V)하면 바로 링크를 생성해주고
+   해당 링크로 들어갈수 있는 웹앱을 제작하고 싶음.
+2. 그 옆에는 반대로 웹 URL주소를 넣으면 QR코드 이미지로 만들어주는 기능을 넣고 싶음.
+2가지 기능이 포함된 웹앱을 html, css, js 하나로 만들어주세요</code></pre><ol type="1" id="3d1d0408-fe32-8159-b8d8-ca198144555a" class="numbered-list" start="1" dir="auto"><li>전송 → gemini가 google search 돌리며 요구사항 정리 후 코드 생성</li></ol><ol type="1" id="3d1d0408-fe32-81a6-8e41-fa06fdefe6f1" class="numbered-list" start="2" dir="auto"><li>css → html → js 순서로 출력, index.html 하나로 완성</li></ol><h3 id="3d1d0408-fe32-8187-b595-f00cb4d7af74" class="" dir="auto">codepen에서 확인</h3><ol type="1" id="3d1d0408-fe32-8185-a199-c58ac34d7248" class="numbered-list" start="1" dir="auto"><li>codepen.io/pen 접속 → <strong>Start Coding</strong> 클릭</li></ol><ol type="1" id="3d1d0408-fe32-81bb-88ff-d518c4d9daca" class="numbered-list" start="2" dir="auto"><li>코드 복사 → html 칸에 붙여넣기 → 미리보기에 “QR 코드 유틸리티 웹앱” 표시</li></ol><ol type="1" id="3d1d0408-fe32-8119-bd28-db542c639dc7" class="numbered-list" start="3" dir="auto"><li>오른쪽 칸에 유튜브 링크 넣고 QR 생성</li></ol><ol type="1" id="3d1d0408-fe32-81b1-89bb-c5c42aa7bd93" class="numbered-list" start="4" dir="auto"><li>캡처 도구(<code>Win+Shift+S</code>)로 생성된 QR 이미지 잘라서 복사</li></ol><ol type="1" id="3d1d0408-fe32-8105-816e-dad6f94a7f17" class="numbered-list" start="5" dir="auto"><li>왼쪽 영역에 <code>Ctrl+V</code> → 링크 정상 디코딩 확인</li></ol><h3 id="3d1d0408-fe32-8178-a820-f69d75751078" class="" dir="auto">2차 프롬프트 — 초기화 버튼</h3><ol type="1" id="3d1d0408-fe32-81c7-9e6a-f4e009ae4fd0" class="numbered-list" start="1" dir="auto"><li>캡처 도구로 <strong>앱 화면을 캡처</strong>, 이미지 위에 빨간 글씨로 <code>초기화버튼</code> 위치 표시</li></ol><ol type="1" id="3d1d0408-fe32-810f-94f5-e9be963c1206" class="numbered-list" start="2" dir="auto"><li>그 이미지를 gemini에 <strong>첨부</strong>하면서 프롬프트 입력</li></ol><pre id="3d1d0408-fe32-817c-b090-e4b422db9f90" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">여러번 쓸 수 있도록 초기화 버튼을 만들어주고,
+버튼을 누르면 다시 초기상태로 만들어주세요.</code></pre><ol type="1" id="3d1d0408-fe32-81c4-ac8e-cfaaed4df106" class="numbered-list" start="1" dir="auto"><li>전체 코드 재생성 — <code>generateQRCode()</code> 안에서 qrcode.js 사용<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js" integrity="sha512-m3JYEI6gx5fh9jF10FjGoMzVKcV2N6nchcDcqPCdI1L3R2WQV7br2XVNR8iTLb2daOMRl3zldbcfT40xU2ntVw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="3d1d0408-fe32-8102-9fdb-e682ef1e3d0c" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">new QRCode(qrcodeOutput, {
+  text: url,
+  width: 256,
+  height: 256,
+  colorDark: &quot;#000000&quot;,
+  colorLight: &quot;#ffffff&quot;
+});</code></pre></li></ol><ol type="1" id="3d1d0408-fe32-81a3-a8b0-c832e32c6854" class="numbered-list" start="2" dir="auto"><li>새 코드 복사 → codepen에 재붙여넣기 → 초기화 버튼 생성 확인</li></ol><ol type="1" id="3d1d0408-fe32-81af-a99d-ff0d3248593b" class="numbered-list" start="3" dir="auto"><li>또 문제 발견 → “QR 이미지를 복사하거나 저장하는 버튼도 있으면 좋겠죠”</li></ol><h3 id="3d1d0408-fe32-8121-92ea-d4b2432c4da6" class="" dir="auto">3차 프롬프트 — 복사 / 다운로드</h3><pre id="3d1d0408-fe32-816c-bd5e-e8c7547a09b2" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">생성된 QR코드 이미지를 이용자가 &#x27;복사&#x27; 버튼을 눌러 클립보드로 복사하거나,
+&#x27;다운로드&#x27; 버튼을 눌러 이미지 파일 형태로 저장하는 기능도 추가해주세요.</code></pre><ol type="1" id="3d1d0408-fe32-81ae-974f-d30ddb098a5a" class="numbered-list" start="1" dir="auto"><li>“QR 코드 유틸리티 (index.html) — 복사/다운로드 기능 추가 버전” 생성<pre id="3d1d0408-fe32-81b3-af25-c21e9fa07fbb" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js&quot;&gt;&lt;/script&gt;</code></pre><blockquote id="3d1d0408-fe32-81aa-8fa6-fab3c7f7420f" class="" dir="auto">qrcode.js : 텍스트(url) → QR 이미지 <strong>생성</strong><p id="3d1d0408-fe32-81e5-9a11-e829261301d5" class="" dir="auto">jsQR : 이미지 픽셀 데이터 → QR 내용 <strong>해독</strong></p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-81be-af56-e32bbc8be584" class="numbered-list" start="2" dir="auto"><li>codepen 재붙여넣기 → [클립보드 복사] / [이미지 다운로드 (PNG)] 버튼 생성</li></ol><ol type="1" id="3d1d0408-fe32-8188-8325-d6f07f47797f" class="numbered-list" start="3" dir="auto"><li>생성 / 인식 / 초기화 / 복사·저장 전부 정상 동작 확인</li></ol><blockquote id="3d1d0408-fe32-815b-a84b-c9e4d9b46517" class="" dir="auto">★ 한 번에 다 시키지 않고, 만들고 → 써 보고 → 부족한 걸 다시 요청 (3단계 반복)</blockquote><h3 id="3d1d0408-fe32-8117-b8f9-f2cac01ffc14" class="" dir="auto">index.html로 저장</h3><ol type="1" id="3d1d0408-fe32-81b5-b56b-f9e1939ce07d" class="numbered-list" start="1" dir="auto"><li>codepen 전체 코드 복사 → <strong>메모장</strong>에 붙여넣기</li></ol><ol type="1" id="3d1d0408-fe32-816a-8e7a-d8f5a90fb90b" class="numbered-list" start="2" dir="auto"><li>바탕화면에 <strong>새 폴더</strong> 생성 (배포는 파일이 아니라 폴더 단위)</li></ol><ol type="1" id="3d1d0408-fe32-8154-8333-cf2c9629c149" class="numbered-list" start="3" dir="auto"><li>다른 이름으로 저장<ol type="a" id="3d1d0408-fe32-81d6-998d-f93496fde14a" class="numbered-list" start="1" dir="auto"><li>파일 이름 : <strong>index.html</strong> ← “반드시 index.html로 저장해 주십시오” (2회 강조)</li></ol><ol type="a" id="3d1d0408-fe32-8150-9b48-d8aece057e03" class="numbered-list" start="2" dir="auto"><li>파일 형식 : 모든 파일 (<em>.</em>)</li></ol><ol type="a" id="3d1d0408-fe32-81b8-9b34-fc64bf1483f1" class="numbered-list" start="3" dir="auto"><li>인코딩 : UTF-8 (한글 깨짐 방지)</li></ol></li></ol><h3 id="3d1d0408-fe32-81cf-892d-c7b82c597af3" class="" dir="auto">github 배포</h3><ol type="1" id="3d1d0408-fe32-8129-90b0-dc8cddf9d8ed" class="numbered-list" start="1" dir="auto"><li>github.com 접속</li></ol><ol type="1" id="3d1d0408-fe32-8122-977d-e2b57e18d6f3" class="numbered-list" start="2" dir="auto"><li>github.com 로그인 → <strong>New repository</strong><blockquote id="3d1d0408-fe32-8027-9bf5-c1916395d28a" class="" dir="auto">repository name 입력 → <strong>public</strong> 선택 → create</blockquote></li></ol><ol type="1" id="3d1d0408-fe32-804f-9995-c0a6e307e8f5" class="numbered-list" start="3" dir="auto"><li><strong>Add file → Upload files</strong> 로 index.html 드래그 → <strong>Commit changes</strong></li></ol><ol type="1" id="3d1d0408-fe32-807a-b3e5-c738a2e1590e" class="numbered-list" start="4" dir="auto"><li><strong>Settings → Pages</strong><blockquote id="3d1d0408-fe32-808e-89dc-f11d9f732ed8" class="" dir="auto">Source : Deploy from a branch<p id="3d1d0408-fe32-8046-9501-f9904f8b2a22" class="" dir="auto">Branch : main / (root) → Save</p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-81f6-942e-d7406ac40b58" class="numbered-list" start="5" dir="auto"><li>배포 완료 → 새 탭에서 열기</li></ol><ol type="1" id="3d1d0408-fe32-8197-b2b5-c80cc028d399" class="numbered-list" start="6" dir="auto"><li>배포된 사이트에서 테스트 → 링크 붙여넣기 → QR 생성 → 복사·다운로드 정상</li></ol><hr id="3d1d0408-fe32-81ac-9932-dd20327dd98c" dir="auto"/><h2 id="3d1d0408-fe32-815d-bba1-e781d041253c" class="" dir="auto">과제 — 나의 아이디어로 기능 1개 추가</h2><h3 id="3d1d0408-fe32-81a5-bfdc-c2b0e4754b6e" class="" dir="auto">추가 기능 : QR 생성 기록 (히스토리)</h3><blockquote id="3d1d0408-fe32-8134-a8b7-f6a9aa4622b6" class="" dir="auto">왜 이 기능인가<p id="3d1d0408-fe32-8114-8d4e-def012d56879" class="" dir="auto">→ 초기화 버튼을 누르면 방금 만든 링크가 완전히 사라짐</p><p id="3d1d0408-fe32-81f5-a9a6-e3774c2bf39d" class="" dir="auto">→ 같은 링크를 다시 QR로 뽑으려면 원래 주소를 다시 찾아와야 함</p><p id="3d1d0408-fe32-8177-8679-f83b533dde3b" class="" dir="auto">→ 최근에 만든 QR을 목록에서 클릭 한 번으로 다시 불러오면 훨씬 편할 것 같아서 선택</p></blockquote><ol type="1" id="3d1d0408-fe32-81fb-ad8b-d30db0d65e3c" class="numbered-list" start="1" dir="auto"><li>저장 개수 : 최근 순 최대 10개</li></ol><ol type="1" id="3d1d0408-fe32-8190-b171-e7480d1ff7bd" class="numbered-list" start="2" dir="auto"><li>저장 위치 : localStorage (브라우저 껐다 켜도 유지)</li></ol><ol type="1" id="3d1d0408-fe32-811a-a6b8-e5b1769de744" class="numbered-list" start="3" dir="auto"><li>표시 정보 : 원본 url + 만든 시각</li></ol><ol type="1" id="3d1d0408-fe32-81e6-9938-eda08485ee72" class="numbered-list" start="4" dir="auto"><li>클릭 동작 : 입력창 자동 채움 + QR 즉시 재생성</li></ol><ol type="1" id="3d1d0408-fe32-81e9-ac3e-c39aed5b44e3" class="numbered-list" start="5" dir="auto"><li>중복 처리 : 같은 url은 새로 쌓지 않고 맨 위로</li></ol><ol type="1" id="3d1d0408-fe32-81a7-a430-c0f4b9f88809" class="numbered-list" start="6" dir="auto"><li>삭제 : 항목별 삭제 + 전체 비우기</li></ol><h3 id="3d1d0408-fe32-8199-b9a2-e00234d0e603" class="" dir="auto">새 ai 에이전트에 입력한 프롬프트 (전문)</h3><pre id="3d1d0408-fe32-81b3-b639-e8dae319f2bd" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1. qr이미지를 클립보드에서 붙여넣기(Ctrl+V)하면 바로 링크를 생성해주고 해당 링크로
+   들어갈 수 있는 웹앱을 제작하고 싶음.
+2. 그 옆에는 반대로 웹 URL주소를 넣으면 QR코드 이미지로 만들어주는 기능을 넣고 싶음.
+3. 여러번 쓸 수 있도록 초기화 버튼을 만들어주고, 버튼을 누르면 다시 초기상태로 만들어줘.
+4. 생성된 QR코드 이미지를 이용자가 &#x27;복사&#x27; 버튼을 눌러 클립보드로 복사하거나,
+   &#x27;다운로드&#x27; 버튼을 눌러 이미지 파일 형태로 저장하는 기능도 넣어줘.
+5. 추가로, 내가 지금까지 생성한 QR코드를 최근 순으로 최대 10개까지 기록해두는
+   &quot;생성 기록(히스토리)&quot; 기능을 넣어줘.
+   - 기록은 브라우저를 껐다 켜도 남아있어야 함(localStorage 사용).
+   - 각 기록에는 원본 URL과 만든 시각이 보여야 함.
+   - 기록 항목을 클릭하면 그 URL이 입력창에 다시 채워지고 QR이 바로 다시 생성돼야 함.
+   - 항목별 삭제 버튼과 전체 기록 비우기 버튼도 있어야 함.
+   - 같은 URL을 다시 만들면 중복으로 쌓이지 않고 맨 위로 올라오게 해줘.
+6. 위 기능이 전부 포함된 웹앱을 html, css, js 하나의 index.html 파일로 만들어주세요.
+   - 외부 라이브러리는 CDN으로 qrcodejs와 jsQR을 쓰고, UI 문구는 한국어로 해줘.
+   - CodePen에 붙여넣어도 동작하고, 그대로 index.html로 저장해</code></pre><blockquote id="3d1d0408-fe32-8147-a9eb-c62bb070b15c" class="" dir="auto">1~4번 = 영상에서 3번에 나눠 요청했던 내용을 하나로 합친 것<p id="3d1d0408-fe32-818d-8ad9-d8068a308b00" class="" dir="auto">5번 = 내가 추가한 기능</p></blockquote><h3 id="3d1d0408-fe32-81d9-b15d-c478e737149d" class="" dir="auto">생성 결과 — 단일 index.html</h3><pre id="3d1d0408-fe32-8160-9dbd-e135a612f9ce" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot; /&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+&lt;title&gt;QR 코드 변환기 - 붙여넣기 인식 &amp;amp; 생성&lt;/title&gt;
+
+&lt;!-- =========================================================
+     외부 라이브러리 (CDN)
+     1) qrcodejs : 텍스트(URL) -&gt; QR 이미지 생성
+     2) jsQR     : 이미지 픽셀 데이터 -&gt; QR 내용(문자열) 해독
+     ※ CodePen에 붙여넣어도, index.html로 저장해 Netlify에 올려도 동작합니다.
+     ========================================================= --&gt;
+&lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js&quot;&gt;&lt;/script&gt;
+
+&lt;style&gt;
+  /* ====== 기본 스타일 초기화 및 공통 변수 ====== */
+  :root{
+    --bg: #f5f6fa;
+    --card: #ffffff;
+    --line: #e3e6ef;
+    --text: #1f2330;
+    --muted: #6b7280;
+    --primary: #3b5bfd;
+    --primary-dark: #2b45d6;
+    --danger: #e05252;
+    --ok: #17a673;
+    --radius: 14px;
+  }
+  *{ box-sizing: border-box; }
+  body{
+    margin: 0;
+    padding: 24px 16px 60px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: &quot;Pretendard&quot;, &quot;Apple SD Gothic Neo&quot;, &quot;Malgun Gothic&quot;, system-ui, sans-serif;
+    line-height: 1.5;
+  }
+
+  /* ====== 상단 헤더 ====== */
+  header{ max-width: 1040px; margin: 0 auto 22px; text-align: center; }
+  header h1{ font-size: 26px; margin: 0 0 8px; }
+  header p{ margin: 0; color: var(--muted); font-size: 14px; }
+
+  /* ====== 좌/우 2단 레이아웃 (화면이 좁으면 자동으로 1단) ====== */
+  .layout{
+    max-width: 1040px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 860px){
+    .layout{ grid-template-columns: 1fr; }
+  }
+
+  /* ====== 카드(패널) 공통 ====== */
+  .card{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .card h2{ font-size: 17px; margin: 0 0 4px; }
+  .card .desc{ font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+
+  /* ====== 붙여넣기 영역 (점선 박스) ====== */
+  .drop-zone{
+    border: 2px dashed #c3c9dd;
+    border-radius: 12px;
+    background: #fafbff;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .drop-zone:hover, .drop-zone.dragover{
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .drop-zone .big{ font-size: 34px; margin-bottom: 6px; }
+  .drop-zone .hint{ font-size: 13px; color: var(--muted); }
+  .drop-zone img{ max-width: 100%; max-height: 200px; border-radius: 8px; }
+
+  /* ====== 입력창 / 버튼 ====== */
+  input[type=&quot;text&quot;]{
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+  }
+  input[type=&quot;text&quot;]:focus{ border-color: var(--primary); }
+
+  .btn-row{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  button{
+    font-family: inherit;
+    font-size: 13.5px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+    transition: .12s;
+  }
+  button:hover{ background: #f1f3f9; }
+  button.primary{ background: var(--primary); border-color: var(--primary); color: #fff; }
+  button.primary:hover{ background: var(--primary-dark); }
+  button.ghost-danger{ color: var(--danger); border-color: #f0c8c8; }
+  button.ghost-danger:hover{ background: #fdeeee; }
+  button:disabled{ opacity: .5; cursor: not-allowed; }
+
+  /* ====== 결과 표시 영역 ====== */
+  .result-box{
+    margin-top: 14px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fbfcff;
+    font-size: 13.5px;
+    word-break: break-all;
+  }
+  .result-box a{ color: var(--primary); font-weight: 600; }
+  .status{ font-size: 13px; margin-top: 10px; min-height: 18px; }
+  .status.ok{ color: var(--ok); }
+  .status.err{ color: var(--danger); }
+  .status.info{ color: var(--muted); }
+
+  /* ====== QR 출력 영역 ====== */
+  #qrOutput{
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 190px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  #qrOutput canvas, #qrOutput img{ display: block; }
+  .placeholder{ color: #a8adbd; font-size: 13.5px; }
+
+  /* ====== 히스토리(생성 기록) ====== */
+  .history-card{ max-width: 1040px; margin: 18px auto 0; }
+  .history-head{
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 10px;
+  }
+  #historyList{ list-style: none; margin: 0; padding: 0; }
+  #historyList li{
+    display: flex; align-items: center; gap: 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: #fff;
+  }
+  .hist-main{ flex: 1; min-width: 0; cursor: pointer; }
+  .hist-url{
+    font-size: 14px; font-weight: 600; color: var(--primary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .hist-time{ font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .empty-msg{ color: var(--muted); font-size: 13.5px; padding: 10px 2px; }
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;header&gt;
+  &lt;h1&gt;QR 코드 변환기&lt;/h1&gt;
+  &lt;p&gt;왼쪽: QR 이미지를 붙여넣어 링크 추출 &amp;nbsp;|&amp;nbsp; 오른쪽: URL을 넣어 QR 코드 생성&lt;/p&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;layout&quot;&gt;
+
+  &lt;!-- ================= 왼쪽: QR 이미지 -&gt; 링크 ================= --&gt;
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;1. QR 이미지 → 링크&lt;/h2&gt;
+    &lt;p class=&quot;desc&quot;&gt;QR 이미지를 복사한 뒤 &lt;b&gt;Ctrl+V&lt;/b&gt;로 붙여넣거나, 아래 박스를 클릭/드래그해서 이미지를 올려보세요.&lt;/p&gt;
+
+    &lt;!-- 붙여넣기/드래그/클릭 업로드가 모두 가능한 영역 --&gt;
+    &lt;div class=&quot;drop-zone&quot; id=&quot;dropZone&quot;&gt;
+      &lt;div id=&quot;dropInner&quot;&gt;
+        &lt;div class=&quot;big&quot;&gt;📋&lt;/div&gt;
+        &lt;div&gt;&lt;b&gt;여기에 Ctrl+V&lt;/b&gt;로 QR 이미지를 붙여넣으세요&lt;/div&gt;
+        &lt;div class=&quot;hint&quot;&gt;클릭해서 파일 선택 / 드래그 앤 드롭도 가능합니다&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;!-- 미리보기 이미지가 들어갈 자리 (초기에는 숨김) --&gt;
+      &lt;img id=&quot;pastedPreview&quot; alt=&quot;붙여넣은 QR 이미지 미리보기&quot; hidden /&gt;
+    &lt;/div&gt;
+
+    &lt;!-- 파일 선택용 숨김 input --&gt;
+    &lt;input type=&quot;file&quot; id=&quot;fileInput&quot; accept=&quot;image/*&quot; hidden /&gt;
+
+    &lt;!-- 해독 결과 --&gt;
+    &lt;div class=&quot;result-box&quot; id=&quot;decodeResult&quot; hidden&gt;
+      &lt;div style=&quot;margin-bottom:6px; color:var(--muted); font-size:12.5px;&quot;&gt;인식된 내용&lt;/div&gt;
+      &lt;a id=&quot;decodedLink&quot; href=&quot;#&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;-&lt;/a&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;btn-row&quot;&gt;
+      &lt;button class=&quot;primary&quot; id=&quot;openLinkBtn&quot; disabled&gt;링크 열기&lt;/button&gt;
+      &lt;button id=&quot;copyLinkBtn&quot; disabled&gt;링크 복사&lt;/button&gt;
+      &lt;button id=&quot;resetDecodeBtn&quot;&gt;초기화&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;status info&quot; id=&quot;decodeStatus&quot;&gt;이미지를 붙여넣으면 자동으로 인식합니다.&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ================= 오른쪽: URL -&gt; QR 이미지 ================= --&gt;
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;2. URL → QR 코드&lt;/h2&gt;
+    &lt;p class=&quot;desc&quot;&gt;주소를 입력하고 &lt;b&gt;QR 생성&lt;/b&gt;을 누르세요. (Enter 키로도 생성됩니다)&lt;/p&gt;
+
+    &lt;input type=&quot;text&quot; id=&quot;urlInput&quot; placeholder=&quot;예) https://www.example.com&quot; /&gt;
+
+    &lt;div class=&quot;btn-row&quot;&gt;
+      &lt;button class=&quot;primary&quot; id=&quot;generateBtn&quot;&gt;QR 생성&lt;/button&gt;
+      &lt;button id=&quot;copyQrBtn&quot; disabled&gt;이미지 복사&lt;/button&gt;
+      &lt;button id=&quot;downloadQrBtn&quot; disabled&gt;다운로드&lt;/button&gt;
+      &lt;button id=&quot;resetEncodeBtn&quot;&gt;초기화&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;!-- qrcodejs가 이 div 안에 canvas/img를 그려 넣습니다 --&gt;
+    &lt;div id=&quot;qrOutput&quot;&gt;&lt;span class=&quot;placeholder&quot;&gt;QR 코드가 여기에 표시됩니다&lt;/span&gt;&lt;/div&gt;
+
+    &lt;div class=&quot;status info&quot; id=&quot;encodeStatus&quot;&gt;URL을 입력해 주세요.&lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;
+
+&lt;!-- ================= 하단: 생성 기록(히스토리) ================= --&gt;
+&lt;section class=&quot;card history-card&quot;&gt;
+  &lt;div class=&quot;history-head&quot;&gt;
+    &lt;div&gt;
+      &lt;h2 style=&quot;margin:0;&quot;&gt;생성 기록 (최근 10개)&lt;/h2&gt;
+      &lt;p class=&quot;desc&quot; style=&quot;margin:2px 0 0;&quot;&gt;항목을 클릭하면 그 URL로 QR이 다시 생성됩니다. 브라우저를 껐다 켜도 유지됩니다.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;ghost-danger&quot; id=&quot;clearHistoryBtn&quot;&gt;전체 비우기&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;ul id=&quot;historyList&quot;&gt;&lt;/ul&gt;
+  &lt;div class=&quot;empty-msg&quot; id=&quot;historyEmpty&quot;&gt;아직 생성한 QR 코드가 없습니다.&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;script&gt;
+/* =========================================================================
+   [0] 자주 쓰는 요소들을 미리 변수에 담아둡니다. (document.getElementById 축약)
+   ========================================================================= */
+var $ = function (id) { return document.getElementById(id); };
+
+var dropZone       = $(&#x27;dropZone&#x27;);        // 붙여넣기/드래그 영역
+var dropInner      = $(&#x27;dropInner&#x27;);       // 안내 문구 묶음
+var pastedPreview  = $(&#x27;pastedPreview&#x27;);   // 붙여넣은 이미지 미리보기
+var fileInput      = $(&#x27;fileInput&#x27;);       // 숨겨진 파일 선택 input
+var decodeResult   = $(&#x27;decodeResult&#x27;);    // 해독 결과 박스
+var decodedLink    = $(&#x27;decodedLink&#x27;);     // 해독된 링크(a 태그)
+var openLinkBtn    = $(&#x27;openLinkBtn&#x27;);
+var copyLinkBtn    = $(&#x27;copyLinkBtn&#x27;);
+var resetDecodeBtn = $(&#x27;resetDecodeBtn&#x27;);
+var decodeStatus   = $(&#x27;decodeStatus&#x27;);
+
+var urlInput       = $(&#x27;urlInput&#x27;);
+var generateBtn    = $(&#x27;generateBtn&#x27;);
+var copyQrBtn      = $(&#x27;copyQrBtn&#x27;);
+var downloadQrBtn  = $(&#x27;downloadQrBtn&#x27;);
+var resetEncodeBtn = $(&#x27;resetEncodeBtn&#x27;);
+var qrOutput       = $(&#x27;qrOutput&#x27;);
+var encodeStatus   = $(&#x27;encodeStatus&#x27;);
+
+var historyList    = $(&#x27;historyList&#x27;);
+var historyEmpty   = $(&#x27;historyEmpty&#x27;);
+var clearHistoryBtn= $(&#x27;clearHistoryBtn&#x27;);
+
+/* 전역 상태값 */
+var qrcodeInstance = null;   // qrcodejs 인스턴스 (재생성 시 clear에 사용)
+var currentQrText  = &#x27;&#x27;;     // 현재 화면에 그려진 QR의 원본 문자열
+var decodedText    = &#x27;&#x27;;     // QR 이미지에서 해독한 문자열
+
+var STORAGE_KEY = &#x27;qr_app_history_v1&#x27;; // localStorage 저장 키
+var MAX_HISTORY = 10;                  // 기록 최대 개수
+
+/* 상태 메시지를 표시하는 작은 도우미 함수
+   el: 표시할 요소, msg: 문구, type: &#x27;ok&#x27; | &#x27;err&#x27; | &#x27;info&#x27; */
+function setStatus(el, msg, type) {
+  el.textContent = msg;
+  el.className = &#x27;status &#x27; + (type || &#x27;info&#x27;);
+}
+
+/* =========================================================================
+   [1] QR 이미지 → 링크 (jsQR 사용)
+   ========================================================================= */
+
+/* 이미지 파일(Blob/File)을 받아 QR을 해독하는 메인 함수 */
+function decodeImageFile(file) {
+  if (!file || !/^image\//.test(file.type)) {
+    setStatus(decodeStatus, &#x27;이미지 파일이 아닙니다.&#x27;, &#x27;err&#x27;);
+    return;
+  }
+
+  var reader = new FileReader();
+  reader.onload = function (e) {
+    var img = new Image();
+    img.onload = function () {
+      // 1) 미리보기 표시
+      pastedPreview.src = e.target.result;
+      pastedPreview.hidden = false;
+      dropInner.hidden = true;
+
+      // 2) 화면에 보이지 않는 canvas에 이미지를 그려 픽셀 데이터를 얻습니다.
+      var canvas = document.createElement(&#x27;canvas&#x27;);
+      canvas.width  = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      var ctx = canvas.getContext(&#x27;2d&#x27;);
+      ctx.drawImage(img, 0, 0);
+
+      var imageData;
+      try {
+        imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      } catch (err) {
+        setStatus(decodeStatus, &#x27;이미지를 읽는 중 오류가 발생했습니다.&#x27;, &#x27;err&#x27;);
+        return;
+      }
+
+      // 3) jsQR로 해독
+      var code = null;
+      if (typeof jsQR === &#x27;function&#x27;) {
+        code = jsQR(imageData.data, imageData.width, imageData.height, { inversionAttempts: &#x27;attemptBoth&#x27; });
+      }
+
+      if (code &amp;&amp; code.data) {
+        showDecodedResult(code.data);
+      } else {
+        decodedText = &#x27;&#x27;;
+        decodeResult.hidden = true;
+        openLinkBtn.disabled = true;
+        copyLinkBtn.disabled = true;
+        setStatus(decodeStatus, &#x27;QR 코드를 인식하지 못했습니다. 더 크고 선명한 이미지로 시도해 보세요.&#x27;, &#x27;err&#x27;);
+      }
+    };
+    img.onerror = function () {
+      setStatus(decodeStatus, &#x27;이미지를 불러오지 못했습니다.&#x27;, &#x27;err&#x27;);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* 해독 결과를 화면에 표시 */
+function showDecodedResult(text) {
+  decodedText = text;
+  decodeResult.hidden = false;
+  decodedLink.textContent = text;
+
+  // http/https로 시작하지 않아도 www. 등으로 보이면 https를 붙여 열 수 있게 합니다.
+  decodedLink.href = normalizeUrl(text);
+
+  openLinkBtn.disabled = false;
+  copyLinkBtn.disabled = false;
+  setStatus(decodeStatus, &#x27;인식 성공! 링크를 클릭하거나 &quot;링크 열기&quot;를 눌러보세요.&#x27;, &#x27;ok&#x27;);
+}
+
+/* 문자열을 열 수 있는 URL 형태로 보정 */
+function normalizeUrl(text) {
+  var t = (text || &#x27;&#x27;).trim();
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(t)) return t;   // http:, https:, mailto:, tel: 등
+  if (/^[\w-]+(\.[\w-]+)+/.test(t)) return &#x27;https://&#x27; + t; // example.com 같은 형태
+  return t;
+}
+
+/* (A) 전역 붙여넣기(Ctrl+V) 처리 — 클립보드 안에 이미지가 있으면 해독 */
+document.addEventListener(&#x27;paste&#x27;, function (e) {
+  var items = (e.clipboardData || window.clipboardData).items;
+  if (!items) return;
+  for (var i = 0; i &lt; items.length; i++) {
+    if (items[i].type &amp;&amp; items[i].type.indexOf(&#x27;image&#x27;) === 0) {
+      e.preventDefault();
+      setStatus(decodeStatus, &#x27;이미지를 분석하는 중...&#x27;, &#x27;info&#x27;);
+      decodeImageFile(items[i].getAsFile());
+      return;
+    }
+  }
+  // 이미지가 아니면 기본 동작(텍스트 붙여넣기)을 그대로 둡니다.
+});
+
+/* (B) 드래그 앤 드롭 처리 */
+dropZone.addEventListener(&#x27;dragover&#x27;, function (e) {
+  e.preventDefault();
+  dropZone.classList.add(&#x27;dragover&#x27;);
+});
+dropZone.addEventListener(&#x27;dragleave&#x27;, function () {
+  dropZone.classList.remove(&#x27;dragover&#x27;);
+});
+dropZone.addEventListener(&#x27;drop&#x27;, function (e) {
+  e.preventDefault();
+  dropZone.classList.remove(&#x27;dragover&#x27;);
+  if (e.dataTransfer.files &amp;&amp; e.dataTransfer.files[0]) {
+    setStatus(decodeStatus, &#x27;이미지를 분석하는 중...&#x27;, &#x27;info&#x27;);
+    decodeImageFile(e.dataTransfer.files[0]);
+  }
+});
+
+/* (C) 클릭해서 파일 선택 */
+dropZone.addEventListener(&#x27;click&#x27;, function () { fileInput.click(); });
+fileInput.addEventListener(&#x27;change&#x27;, function () {
+  if (fileInput.files &amp;&amp; fileInput.files[0]) {
+    setStatus(decodeStatus, &#x27;이미지를 분석하는 중...&#x27;, &#x27;info&#x27;);
+    decodeImageFile(fileInput.files[0]);
+  }
+});
+
+/* 링크 열기 / 링크 복사 */
+openLinkBtn.addEventListener(&#x27;click&#x27;, function () {
+  if (!decodedText) return;
+  window.open(normalizeUrl(decodedText), &#x27;_blank&#x27;, &#x27;noopener&#x27;);
+});
+copyLinkBtn.addEventListener(&#x27;click&#x27;, function () {
+  if (!decodedText) return;
+  copyTextToClipboard(decodedText, function (ok) {
+    setStatus(decodeStatus, ok ? &#x27;링크를 클립보드에 복사했습니다.&#x27; : &#x27;복사에 실패했습니다.&#x27;, ok ? &#x27;ok&#x27; : &#x27;err&#x27;);
+  });
+});
+
+/* 왼쪽 패널 초기화 */
+function resetDecoder() {
+  decodedText = &#x27;&#x27;;
+  pastedPreview.hidden = true;
+  pastedPreview.removeAttribute(&#x27;src&#x27;);
+  dropInner.hidden = false;
+  decodeResult.hidden = true;
+  decodedLink.textContent = &#x27;-&#x27;;
+  decodedLink.href = &#x27;#&#x27;;
+  openLinkBtn.disabled = true;
+  copyLinkBtn.disabled = true;
+  fileInput.value = &#x27;&#x27;;
+  setStatus(decodeStatus, &#x27;이미지를 붙여넣으면 자동으로 인식합니다.&#x27;, &#x27;info&#x27;);
+}
+resetDecodeBtn.addEventListener(&#x27;click&#x27;, resetDecoder);
+
+/* =========================================================================
+   [2] URL → QR 코드 (qrcodejs 사용)
+   ========================================================================= */
+
+/* QR을 생성하는 메인 함수
+   text        : QR로 만들 문자열
+   saveHistory : true면 생성 기록에 저장 (기록을 클릭해 다시 그릴 땐 false 아님 — 맨 위로 올림) */
+function generateQR(text, saveHistory) {
+  text = (text || &#x27;&#x27;).trim();
+  if (!text) {
+    setStatus(encodeStatus, &#x27;URL(또는 텍스트)을 입력해 주세요.&#x27;, &#x27;err&#x27;);
+    return;
+  }
+
+  // 이전 QR을 지우고 새로 그립니다.
+  qrOutput.innerHTML = &#x27;&#x27;;
+  try {
+    qrcodeInstance = new QRCode(qrOutput, {
+      text: text,
+      width: 220,
+      height: 220,
+      colorDark: &#x27;#000000&#x27;,
+      colorLight: &#x27;#ffffff&#x27;,
+      correctLevel: QRCode.CorrectLevel.H  // 오류 보정 레벨(가장 높음)
+    });
+  } catch (err) {
+    setStatus(encodeStatus, &#x27;QR 생성에 실패했습니다: &#x27; + err.message, &#x27;err&#x27;);
+    return;
+  }
+
+  currentQrText = text;
+  copyQrBtn.disabled = false;
+  downloadQrBtn.disabled = false;
+  setStatus(encodeStatus, &#x27;QR 코드를 생성했습니다.&#x27;, &#x27;ok&#x27;);
+
+  if (saveHistory !== false) addHistory(text);
+}
+
+/* 생성된 QR을 canvas 형태로 얻는 함수
+   (qrcodejs는 환경에 따라 canvas 또는 img로 그리기 때문에 둘 다 처리합니다) */
+function getQrCanvas(callback) {
+  var canvas = qrOutput.querySelector(&#x27;canvas&#x27;);
+  if (canvas) { callback(canvas); return; }
+
+  var img = qrOutput.querySelector(&#x27;img&#x27;);
+  if (!img) { callback(null); return; }
+
+  var draw = function () {
+    var c = document.createElement(&#x27;canvas&#x27;);
+    c.width  = img.naturalWidth  || 220;
+    c.height = img.naturalHeight || 220;
+    var ctx = c.getContext(&#x27;2d&#x27;);
+    ctx.fillStyle = &#x27;#ffffff&#x27;;
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    callback(c);
+  };
+  if (img.complete) draw(); else img.onload = draw;
+}
+
+/* 생성 버튼 / Enter 키 */
+generateBtn.addEventListener(&#x27;click&#x27;, function () { generateQR(urlInput.value, true); });
+urlInput.addEventListener(&#x27;keydown&#x27;, function (e) {
+  if (e.key === &#x27;Enter&#x27;) generateQR(urlInput.value, true);
+});
+
+/* QR 이미지 복사 (클립보드에 PNG로 복사) */
+copyQrBtn.addEventListener(&#x27;click&#x27;, function () {
+  getQrCanvas(function (canvas) {
+    if (!canvas) { setStatus(encodeStatus, &#x27;복사할 QR 코드가 없습니다.&#x27;, &#x27;err&#x27;); return; }
+    if (!canvas.toBlob || !navigator.clipboard || !window.ClipboardItem) {
+      setStatus(encodeStatus, &#x27;이 브라우저는 이미지 복사를 지원하지 않습니다. 다운로드를 이용해 주세요.&#x27;, &#x27;err&#x27;);
+      return;
+    }
+    canvas.toBlob(function (blob) {
+      var item = new ClipboardItem({ &#x27;image/png&#x27;: blob });
+      navigator.clipboard.write([item]).then(function () {
+        setStatus(encodeStatus, &#x27;QR 이미지를 클립보드에 복사했습니다.&#x27;, &#x27;ok&#x27;);
+      }).catch(function () {
+        setStatus(encodeStatus, &#x27;복사 권한이 없어 실패했습니다. 다운로드를 이용해 주세요.&#x27;, &#x27;err&#x27;);
+      });
+    }, &#x27;image/png&#x27;);
+  });
+});
+
+/* QR 이미지 다운로드 (PNG 파일로 저장) */
+downloadQrBtn.addEventListener(&#x27;click&#x27;, function () {
+  getQrCanvas(function (canvas) {
+    if (!canvas) { setStatus(encodeStatus, &#x27;다운로드할 QR 코드가 없습니다.&#x27;, &#x27;err&#x27;); return; }
+    var link = document.createElement(&#x27;a&#x27;);
+    link.download = &#x27;qrcode-&#x27; + Date.now() + &#x27;.png&#x27;;
+    link.href = canvas.toDataURL(&#x27;image/png&#x27;);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setStatus(encodeStatus, &#x27;PNG 파일로 저장했습니다.&#x27;, &#x27;ok&#x27;);
+  });
+});
+
+/* 오른쪽 패널 초기화 */
+function resetEncoder() {
+  urlInput.value = &#x27;&#x27;;
+  currentQrText = &#x27;&#x27;;
+  qrcodeInstance = null;
+  qrOutput.innerHTML = &#x27;&lt;span class=&quot;placeholder&quot;&gt;QR 코드가 여기에 표시됩니다&lt;/span&gt;&#x27;;
+  copyQrBtn.disabled = true;
+  downloadQrBtn.disabled = true;
+  setStatus(encodeStatus, &#x27;URL을 입력해 주세요.&#x27;, &#x27;info&#x27;);
+  urlInput.focus();
+}
+resetEncodeBtn.addEventListener(&#x27;click&#x27;, resetEncoder);
+
+/* 텍스트 클립보드 복사 (구형 브라우저 대비 fallback 포함) */
+function copyTextToClipboard(text, done) {
+  if (navigator.clipboard &amp;&amp; navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(function () { done(true); })
+      .catch(function () { done(false); });
+    return;
+  }
+  try {
+    var ta = document.createElement(&#x27;textarea&#x27;);
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand(&#x27;copy&#x27;);
+    document.body.removeChild(ta);
+    done(true);
+  } catch (e) { done(false); }
+}
+
+/* =========================================================================
+   [3] 생성 기록(히스토리) — localStorage에 최대 10개 저장
+   ========================================================================= */
+
+/* localStorage에서 기록 배열을 읽어옵니다. (없거나 깨졌으면 빈 배열) */
+function loadHistory() {
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    return Object.prototype.toString.call(arr) === &#x27;[object Array]&#x27; ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+/* 기록 배열을 localStorage에 저장합니다. */
+function saveHistory(list) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, MAX_HISTORY)));
+  } catch (e) {
+    // 저장 공간이 꽉 찼거나 사생활 보호 모드일 수 있습니다. 앱 동작은 계속됩니다.
+  }
+}
+
+/* 기록 추가: 같은 URL은 중복 저장하지 않고 맨 위로 끌어올립니다. */
+function addHistory(url) {
+  var list = loadHistory();
+  // 기존에 같은 URL이 있으면 제거 (중복 방지)
+  list = list.filter(function (item) { return item.url !== url; });
+  // 맨 앞에 새 기록 추가
+  list.unshift({ url: url, time: new Date().toISOString() });
+  // 최대 개수 유지 후 저장 &amp; 화면 갱신
+  saveHistory(list);
+  renderHistory();
+}
+
+/* 개별 기록 삭제 (index 번째) */
+function removeHistory(index) {
+  var list = loadHistory();
+  list.splice(index, 1);
+  saveHistory(list);
+  renderHistory();
+}
+
+/* 전체 기록 비우기 */
+function clearHistory() {
+  if (!confirm(&#x27;생성 기록을 모두 지울까요?&#x27;)) return;
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  renderHistory();
+}
+clearHistoryBtn.addEventListener(&#x27;click&#x27;, clearHistory);
+
+/* 저장된 시각을 &quot;2026. 9. 4. 오후 3:12&quot; 형태로 보기 좋게 변환 */
+function formatTime(iso) {
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return &#x27;&#x27;;
+  return d.toLocaleString(&#x27;ko-KR&#x27;, {
+    year: &#x27;numeric&#x27;, month: &#x27;2-digit&#x27;, day: &#x27;2-digit&#x27;,
+    hour: &#x27;2-digit&#x27;, minute: &#x27;2-digit&#x27;
+  });
+}
+
+/* 기록 목록을 화면에 다시 그립니다. */
+function renderHistory() {
+  var list = loadHistory();
+  historyList.innerHTML = &#x27;&#x27;;
+
+  if (list.length === 0) {
+    historyEmpty.hidden = false;
+    return;
+  }
+  historyEmpty.hidden = true;
+
+  list.forEach(function (item, index) {
+    var li = document.createElement(&#x27;li&#x27;);
+
+    // 클릭하면 입력창에 채우고 QR을 다시 생성하는 영역
+    var main = document.createElement(&#x27;div&#x27;);
+    main.className = &#x27;hist-main&#x27;;
+    main.title = &#x27;클릭하면 이 URL로 QR을 다시 만듭니다&#x27;;
+
+    var urlDiv = document.createElement(&#x27;div&#x27;);
+    urlDiv.className = &#x27;hist-url&#x27;;
+    urlDiv.textContent = item.url;
+
+    var timeDiv = document.createElement(&#x27;div&#x27;);
+    timeDiv.className = &#x27;hist-time&#x27;;
+    timeDiv.textContent = formatTime(item.time);
+
+    main.appendChild(urlDiv);
+    main.appendChild(timeDiv);
+    main.addEventListener(&#x27;click&#x27;, function () {
+      urlInput.value = item.url;      // 입력창에 다시 채우고
+      generateQR(item.url, true);     // 바로 QR 재생성 (중복 없이 맨 위로 올라감)
+      window.scrollTo({ top: 0, behavior: &#x27;smooth&#x27; });
+    });
+
+    // 개별 삭제 버튼
+    var delBtn = document.createElement(&#x27;button&#x27;);
+    delBtn.className = &#x27;ghost-danger&#x27;;
+    delBtn.textContent = &#x27;삭제&#x27;;
+    delBtn.addEventListener(&#x27;click&#x27;, function (e) {
+      e.stopPropagation();  // 부모(main)의 클릭 이벤트가 실행되지 않도록 막습니다.
+      removeHistory(index);
+    });
+
+    li.appendChild(main);
+    li.appendChild(delBtn);
+    historyList.appendChild(li);
+  });
+}
+
+/* =========================================================================
+   [4] 페이지가 처음 열릴 때 실행되는 초기화
+   ========================================================================= */
+renderHistory();   // 저장된 기록 불러와 표시
+urlInput.focus();  // 편의를 위해 URL 입력창에 커서 놓기
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><h3 id="3d1d0408-fe32-80ed-aab0-dd14edc81ce1" class="" dir="auto">동작 검증 (브라우저 자동 실행 테스트)</h3><ol type="1" id="3d1d0408-fe32-8006-984d-c1881292037d" class="numbered-list" start="1" dir="auto"><li>url 입력 → QR 생성 → 통과</li></ol><ol type="1" id="3d1d0408-fe32-8060-a5c7-d07e5da29959" class="numbered-list" start="2" dir="auto"><li>같은 url 재생성 시 중복 방지 + 맨 위로 이동 → 통과</li></ol><ol type="1" id="3d1d0408-fe32-80f3-920b-dc890fe83bd7" class="numbered-list" start="3" dir="auto"><li>새로고침 후에도 기록 유지 (localStorage) → 통과</li></ol><ol type="1" id="3d1d0408-fe32-8005-b98c-cb81934ddd27" class="numbered-list" start="4" dir="auto"><li>기록 클릭 → 입력창 채움 + QR 재생성 → 통과</li></ol><ol type="1" id="3d1d0408-fe32-8022-ab9d-cfc920bbb155" class="numbered-list" start="5" dir="auto"><li>초기화 버튼 → 입력창·QR만 비우고 기록은 유지 → 통과</li></ol><ol type="1" id="3d1d0408-fe32-8004-a1b8-f140d8623550" class="numbered-list" start="6" dir="auto"><li>11개 이상 생성 시 최대 10개만 보관 (12개 입력 → 10개) → 통과</li></ol><ol type="1" id="3d1d0408-fe32-80a6-a2bb-c76f74ebe811" class="numbered-list" start="7" dir="auto"><li>전체 기록 비우기 → 통과</li></ol><ol type="1" id="3d1d0408-fe32-8013-b06e-f382f36cadc9" class="numbered-list" start="8" dir="auto"><li>html 태그 균형 · js 구문 파싱 → 통과</li></ol><blockquote id="3d1d0408-fe32-809f-a0c6-c517b8e3760e" class="" dir="auto">한계 : 검증 환경에서 외부 cdn이 막혀 있어 qrcode.js·jsQR을 임시 객체로 대체하고 앱 로직만 검사함<p id="3d1d0408-fe32-80e5-956d-cf72db858063" class="" dir="auto">→ 실제 QR 이미지 정확도와 클립보드 권한 동작은 codepen / 배포 환경에서 직접 확인 필요</p></blockquote><hr id="3d1d0408-fe32-800f-91f8-d966bb553aef" dir="auto"/><p id="3d1d0408-fe32-8076-874a-e5322f9ac13e" class="" dir="auto">오늘의 배운 점</p><ol type="1" id="3d1d0408-fe32-8093-8fad-cc5f042eb65a" class="numbered-list" start="1" dir="auto"><li>html은 &quot;무엇을 담는가&quot;보다 <strong>&quot;어떻게 묶는가&quot;</strong><blockquote id="3d1d0408-fe32-80b9-947e-c60b490bc496" class="" dir="auto">div만 써도 화면은 똑같이 나옴<p id="3d1d0408-fe32-800f-a886-e3f581c8f746" class="" dir="auto">하지만 header / nav / main / section / article / footer로 나누면 코드만 봐도 구조가 읽힘</p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-80fd-bd03-c7852fbfd2b0" class="numbered-list" start="2" dir="auto"><li>css는 결국 <strong>선택자</strong><blockquote id="3d1d0408-fe32-8002-ad02-cabd98b6a41f" class="" dir="auto">태그 선택자 = 전체 일괄 / .class = 골라서 적용<p id="3d1d0408-fe32-80ed-88f2-e5b8dfb4455e" class="" dir="auto">점 하나 빠지면 통째로 안 먹힘</p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-8053-973f-d840b83d1780" class="numbered-list" start="3" dir="auto"><li>박스모델은 눈으로 봐야 이해됨<blockquote id="3d1d0408-fe32-807e-a9d8-dfe1811b837a" class="" dir="auto">border를 켜 두고 padding 값을 바꿔 보니 안쪽/바깥쪽 여백이 한 번에 정리됨</blockquote></li></ol><ol type="1" id="3d1d0408-fe32-802a-9a4a-de49c8d68116" class="numbered-list" start="4" dir="auto"><li>바이브코딩의 핵심 = 프롬프트를 한 번에 잘 쓰는 것이 아니라 <strong>반복</strong><blockquote id="3d1d0408-fe32-80ef-b55d-fcd1b717ad9c" class="" dir="auto">영상에서도 프롬프트를 3번 나눠서 입력<p id="3d1d0408-fe32-8007-8e7b-ec887dd97f12" class="" dir="auto">만들고 → 써 보고 → 불편한 점 찾아 다시 요청</p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-8053-b507-c681155cb6ea" class="numbered-list" start="5" dir="auto"><li>화면을 캡처해서 ai에 첨부하고 &quot;여기에 버튼&quot;이라고 표시 → 말로만 설명하는 것보다 훨씬 정확하게 전달됨</li></ol><ol type="1" id="3d1d0408-fe32-8033-87b6-c220881655f3" class="numbered-list" start="6" dir="auto"><li>배포는 생각보다 쉬움 → index.html 이름 규칙 + netlify에 폴더 드롭이 전부</li></ol><p id="3d1d0408-fe32-808f-be7d-e45501d9d632" class="" dir="auto">— 어려웠던 점 / 해결</p><ol type="1" id="3d1d0408-fe32-806b-a530-f85596ae8230" class="numbered-list" start="1" dir="auto"><li>ai가 준 코드가 왜 동작하는지 몰라서 그냥 붙여넣기만 하게 됨<blockquote id="3d1d0408-fe32-80e7-99a1-e1b1ff827a55" class="" dir="auto">→ qrcode.js = 생성 / jsQR = 해독 이라는 역할 분담부터 파악<p id="3d1d0408-fe32-804e-ae0f-f4347bceb86a" class="" dir="auto">→ 그다음 generateQR 같은 함수 이름을 따라가며 읽음</p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-80c7-ab46-e8c632cb23df" class="numbered-list" start="2" dir="auto"><li>히스토리 기능을 말로만 요청하면 원하는 동작이 안 나올 것 같았음<blockquote id="3d1d0408-fe32-80ce-929b-dc53399449c6" class="" dir="auto">→ 저장 개수 / 저장 위치 / 클릭 시 동작 / 중복 처리 / 삭제 로 항목을 쪼개서 작성<p id="3d1d0408-fe32-80e7-890f-ca83b6f96c52" class="" dir="auto">→ 한 번에 원하는 결과가 나옴</p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-80f4-96a5-ea686b7b248c" class="numbered-list" start="3" dir="auto"><li>코드가 정말 동작하는지 확신이 안 섬<blockquote id="3d1d0408-fe32-809b-be6d-eb79ffa73fe2" class="" dir="auto">→ 눈으로만 보지 않고 브라우저를 자동으로 띄워 실제로 버튼을 눌러 보는 테스트로 8개 항목 확인</blockquote></li></ol><p id="3d1d0408-fe32-8002-9f9a-f2bb54c11109" class="" dir="auto">앞으로의 소감</p><blockquote id="3d1d0408-fe32-8080-91f3-d1335fcafd66" class="" dir="auto">이번 주는 html 구조 → css → 박스모델까지 직접 손으로 쓰는 코드를 배우고, 메인실습에서는 ai에게 시켜서 만드는 코드를 경험했습니다. 처음엔 이 둘이 따로 노는 것 같았는데, 실습을 하다 보니 ai가 준 코드를 읽고 고치려면 결국 4~6강 내용을 알아야 한다는 걸 알게 됐습니다. qrOutput이 왜 div이고 왜 class로 스타일을 잡았는지가 그냥 보이더군요. 완성한 앱을 실제 주소로 배포해서 접속되는 걸 보니 &quot;내가 만든 게 세상에 나와 있다&quot;는 느낌이 처음 들었습니다. 다음 시간에는 이번에 안 나온 margin과 flex 레이아웃을 배워서, ai가 만들어 준 화면을 제가 직접 다시 배치해 보고 싶습니다. 감사합니다.</blockquote><ol type="1" id="3d1d0408-fe32-8166-9b50-ed9b02e1836f" class="numbered-list" start="1" dir="auto"><li>url 입력 → QR 생성 → 통과</li></ol><ol type="1" id="3d1d0408-fe32-813a-8e59-d5a2ad4849b2" class="numbered-list" start="2" dir="auto"><li>같은 url 재생성 시 중복 방지 + 맨 위로 이동 → 통과</li></ol><ol type="1" id="3d1d0408-fe32-81e4-bf44-dd63a3fce2ad" class="numbered-list" start="3" dir="auto"><li>새로고침 후에도 기록 유지 (localStorage) → 통과</li></ol><ol type="1" id="3d1d0408-fe32-8129-976f-d6cdec2c36ec" class="numbered-list" start="4" dir="auto"><li>기록 클릭 → 입력창 채움 + QR 재생성 → 통과</li></ol><ol type="1" id="3d1d0408-fe32-816d-95af-fabf1d40c377" class="numbered-list" start="5" dir="auto"><li>초기화 버튼 → 입력창·QR만 비우고 기록은 유지 → 통과</li></ol><ol type="1" id="3d1d0408-fe32-8180-a8e3-e705d47a6697" class="numbered-list" start="6" dir="auto"><li>11개 이상 생성 시 최대 10개만 보관 (12개 입력 → 10개) → 통과</li></ol><ol type="1" id="3d1d0408-fe32-818e-9b46-ebf3ff3a5aac" class="numbered-list" start="7" dir="auto"><li>전체 기록 비우기 → 통과</li></ol><ol type="1" id="3d1d0408-fe32-8191-8202-e97f90c1c561" class="numbered-list" start="8" dir="auto"><li>html 태그 균형 · js 구문 파싱 → 통과</li></ol><blockquote id="3d1d0408-fe32-8108-8aaa-c7f24bde54cd" class="" dir="auto">한계 : 검증 환경에서 외부 cdn이 막혀 있어 qrcode.js·jsQR을 임시 객체로 대체하고 앱 로직만 검사함<p id="3d1d0408-fe32-8176-bc70-ffcf50a3fbf0" class="" dir="auto">→ 실제 QR 이미지 정확도와 클립보드 권한 동작은 codepen / 배포 환경에서 직접 확인 필요</p></blockquote><hr id="3d1d0408-fe32-818f-9c71-ffd02c13d1e9" dir="auto"/><p id="3d1d0408-fe32-817d-bf90-fc4d177182a8" class="" dir="auto">오늘의 배운 점</p><ol type="1" id="3d1d0408-fe32-8158-b6c0-eb2d5edd63bf" class="numbered-list" start="1" dir="auto"><li>html은 “무엇을 담는가”보다 <strong>“어떻게 묶는가”</strong><blockquote id="3d1d0408-fe32-81b0-9fb5-e46fc234a260" class="" dir="auto">div만 써도 화면은 똑같이 나옴<p id="3d1d0408-fe32-81ce-bba3-c405fd295431" class="" dir="auto">하지만 header / nav / main / section / article / footer로 나누면 코드만 봐도 구조가 읽힘</p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-8122-96c3-d22804b81ae2" class="numbered-list" start="2" dir="auto"><li>css는 결국 <strong>선택자</strong><blockquote id="3d1d0408-fe32-815e-b633-dfbd003b6a85" class="" dir="auto">태그 선택자 = 전체 일괄 / .class = 골라서 적용<p id="3d1d0408-fe32-8177-91a7-d5c3dea51c66" class="" dir="auto">점 하나 빠지면 통째로 안 먹힘</p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-8146-8171-de29238ea23a" class="numbered-list" start="3" dir="auto"><li>박스모델은 눈으로 봐야 이해됨<blockquote id="3d1d0408-fe32-81c0-aa19-d511a8870691" class="" dir="auto">border를 켜 두고 padding 값을 바꿔 보니 안쪽/바깥쪽 여백이 한 번에 정리됨</blockquote></li></ol><ol type="1" id="3d1d0408-fe32-81ff-8c15-d6c92c05a73d" class="numbered-list" start="4" dir="auto"><li>바이브코딩의 핵심 = 프롬프트를 한 번에 잘 쓰는 것이 아니라 <strong>반복</strong><blockquote id="3d1d0408-fe32-81ae-bbc3-c4445df88668" class="" dir="auto">영상에서도 프롬프트를 3번 나눠서 입력<p id="3d1d0408-fe32-81ba-aabf-d027570ebd2b" class="" dir="auto">만들고 → 써 보고 → 불편한 점 찾아 다시 요청</p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-81ca-a61c-f1d3f8ab1ef5" class="numbered-list" start="5" dir="auto"><li>화면을 캡처해서 ai에 첨부하고 “여기에 버튼”이라고 표시 → 말로만 설명하는 것보다 훨씬 정확하게 전달됨</li></ol><ol type="1" id="3d1d0408-fe32-8154-97e2-f098eaa61896" class="numbered-list" start="6" dir="auto"><li>배포는 생각보다 쉬움 → index.html 이름 규칙 + netlify에 폴더 드롭이 전부</li></ol><p id="3d1d0408-fe32-8140-a8cc-fe835245b41d" class="" dir="auto">— 어려웠던 점 / 해결</p><ol type="1" id="3d1d0408-fe32-81b1-8655-d4e8a6ec0cd8" class="numbered-list" start="1" dir="auto"><li>ai가 준 코드가 왜 동작하는지 몰라서 그냥 붙여넣기만 하게 됨<blockquote id="3d1d0408-fe32-81f5-9194-c8396fd7ecbd" class="" dir="auto">→ qrcode.js = 생성 / jsQR = 해독 이라는 역할 분담부터 파악<p id="3d1d0408-fe32-81ba-8808-f5525bb027bb" class="" dir="auto">→ 그다음 generateQR 같은 함수 이름을 따라가며 읽음</p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-817e-a975-efc67e8f9de4" class="numbered-list" start="2" dir="auto"><li>히스토리 기능을 말로만 요청하면 원하는 동작이 안 나올 것 같았음<blockquote id="3d1d0408-fe32-81b5-87cf-cd12edc63f6d" class="" dir="auto">→ 저장 개수 / 저장 위치 / 클릭 시 동작 / 중복 처리 / 삭제 로 항목을 쪼개서 작성<p id="3d1d0408-fe32-81e8-b698-cba03a8f7349" class="" dir="auto">→ 한 번에 원하는 결과가 나옴</p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-81f4-874a-d8b95925e234" class="numbered-list" start="3" dir="auto"><li>코드가 정말 동작하는지 확신이 안 섬<blockquote id="3d1d0408-fe32-816e-8c9e-df4a34c3d674" class="" dir="auto">→ 눈으로만 보지 않고 브라우저를 자동으로 띄워 실제로 버튼을 눌러 보는 테스트로 8개 항목 확인</blockquote></li></ol><p id="3d1d0408-fe32-8129-9d5c-d98e2c20f8c2" class="" dir="auto">앞으로의 소감</p><blockquote id="3d1d0408-fe32-8140-8cb1-f6871cb57f90" class="" dir="auto">이번 주는 html 구조 → css → 박스모델까지 직접 손으로 쓰는 코드를 배우고, 메인실습에서는 ai에게 시켜서 만드는 코드를 경험했습니다. 처음엔 이 둘이 따로 노는 것 같았는데, 실습을 하다 보니 ai가 준 코드를 읽고 고치려면 결국 4~6강 내용을 알아야 한다는 걸 알게 됐습니다. qrOutput이 왜 div이고 왜 class로 스타일을 잡았는지가 그냥 보이더군요. 완성한 앱을 실제 주소로 배포해서 접속되는 걸 보니 “내가 만든 게 세상에 나와 있다”는 느낌이 처음 들었습니다. 다음 시간에는 이번에 안 나온 margin과 flex 레이아웃을 배워서, ai가 만들어 준 화면을 제가 직접 다시 배치해 보고 싶습니다. 감사합니다.</blockquote><hr id="3d1d0408-fe32-819e-a6da-e850ae398bed" dir="auto"/><p id="3d1d0408-fe32-8069-a3da-cbce0526ba0f" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

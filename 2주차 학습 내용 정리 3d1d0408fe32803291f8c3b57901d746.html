@@ -1,0 +1,851 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>2주차 학습 내용 정리</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3d1d0408-fe32-8032-91f8-c3b57901d746" class="page sans"><header><h1 class="page-title" dir="auto">2주차 학습 내용 정리</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><blockquote id="3d1d0408-fe32-81d1-8185-e335cd463bec" class="" dir="auto">표(table) 태그와 사용자 입력(form) 태그<p id="3d1d0408-fe32-8191-a7f8-d46598503fe3" class="" dir="auto">+ 메인실습 : 바이브코딩으로 웹앱 만들고 배포하기</p></blockquote><p id="3d1d0408-fe32-8169-ae05-f48aa326409f" class="" dir="auto">→ web ide(codepen)에서 실습</p><p id="3d1d0408-fe32-8137-bf4a-d54d7ee87929" class="" dir="auto">→ 배포는 github deploy(github pages)</p><hr id="3d1d0408-fe32-819e-bd40-f85af384783d" dir="auto"/><p id="3d1d0408-fe32-814e-a1f3-f5c014ff3df4" class="" dir="auto">→ 표 만들기</p><ol type="1" id="3d1d0408-fe32-8175-bd7f-fbf76245341e" class="numbered-list" start="1" dir="auto"><li>table : 표 전체를 감싸는 틀</li></ol><ol type="1" id="3d1d0408-fe32-812d-a8fc-cc0aaca581a4" class="numbered-list" start="2" dir="auto"><li>tr (table row) : 표의 가로 한 줄(행)</li></ol><ol type="1" id="3d1d0408-fe32-811d-85ba-d10d886377b6" class="numbered-list" start="3" dir="auto"><li>th (table head) : 제목 칸 (자동 굵게 + 가운데 정렬)</li></ol><ol type="1" id="3d1d0408-fe32-814f-99ab-f9aa7739d809" class="numbered-list" start="4" dir="auto"><li>td (table data) : 실제 내용이 들어가는 칸</li></ol><blockquote id="3d1d0408-fe32-8154-9d95-d4819fa33436" class="" dir="auto">표 = tr(행)이 쌓인 것<p id="3d1d0408-fe32-81ac-8847-e5234ebeaf50" class="" dir="auto">행 = th / td(칸)가 나열된 것</p><p id="3d1d0408-fe32-81d3-85e8-c72ee691506a" class="" dir="auto">→ 1주차에 배운 “중첩(태그 안의 태그)”이 표에서 제일 잘 보임</p></blockquote><blockquote id="3d1d0408-fe32-810e-a59d-cd8614627526" class="" dir="auto">colspan : 가로 칸 합치기<p id="3d1d0408-fe32-8184-aef6-fa7e4557b4b5" class="" dir="auto">rowspan : 세로 칸 합치기</p></blockquote><p id="3d1d0408-fe32-8115-b4c3-c7b3d027abd6" class="" dir="auto">— table 실습 코드</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="3d1d0408-fe32-8106-a28f-de2e921eaff3" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;table border=&quot;1&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;요일&lt;/th&gt;
+      &lt;th&gt;구역&lt;/th&gt;
+      &lt;th&gt;당번&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;월&lt;/td&gt;
+      &lt;td&gt;교실&lt;/td&gt;
+      &lt;td&gt;김민준&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td colspan=&quot;2&quot;&gt;화~수 : 복도 + 계단&lt;/td&gt;
+      &lt;td&gt;이서연&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre><hr id="3d1d0408-fe32-81ac-9148-cd3bc9c04237" dir="auto"/><p id="3d1d0408-fe32-8181-a5c0-df41fdcbb840" class="" dir="auto">→ 사용자 입력 받기</p><blockquote id="3d1d0408-fe32-818d-a16e-c74a3428017d" class="" dir="auto">form : 입력값을 서버로 보내기 위해 감싸는 태그<p id="3d1d0408-fe32-812c-8483-cad6584a0ce6" class="" dir="auto">input : 한 줄 입력창 (type에 따라 모양이 완전히 달라짐)</p><p id="3d1d0408-fe32-815e-aed7-c0e287f30f5c" class="" dir="auto">select + option : 드롭다운 (여러 개 중 하나 선택)</p><p id="3d1d0408-fe32-81da-907a-d3d8214c9880" class="" dir="auto">textarea : 여러 줄 입력창</p></blockquote><ol type="1" id="3d1d0408-fe32-81c6-9ea2-c287617faabc" class="numbered-list" start="1" dir="auto"><li>type=“text” → 일반 글자 입력창</li></ol><ol type="1" id="3d1d0408-fe32-81a5-8063-de04375e2c0b" class="numbered-list" start="2" dir="auto"><li>type=“password” → ●로 가려지는 창</li></ol><ol type="1" id="3d1d0408-fe32-81ab-acbb-e25a84f1d7db" class="numbered-list" start="3" dir="auto"><li>type=“number” → 숫자만 입력</li></ol><ol type="1" id="3d1d0408-fe32-8120-9933-ff3832b7af4b" class="numbered-list" start="4" dir="auto"><li>type=“radio” → 여러 개 중 하나만 선택</li></ol><ol type="1" id="3d1d0408-fe32-815b-9280-d0d0fcb3ca6b" class="numbered-list" start="5" dir="auto"><li>type=“checkbox” → 중복 선택</li></ol><ol type="1" id="3d1d0408-fe32-81bd-97a6-ce0a80939aee" class="numbered-list" start="6" dir="auto"><li>type=“submit” → 전송 버튼</li></ol><blockquote id="3d1d0408-fe32-81f8-8023-cb7b16724f79" class="" dir="auto">radio는 name을 <strong>같게</strong> 줘야 하나의 질문으로 묶여서 하나만 선택됨<p id="3d1d0408-fe32-8123-954b-c4345e4b3053" class="" dir="auto">— name을 다르게 주면 각각 따로 선택되어 버림</p></blockquote><p id="3d1d0408-fe32-811c-b6a2-e397d5f8473c" class="" dir="auto">— form 실습 코드</p><pre id="3d1d0408-fe32-818e-93b9-c9768ef18d59" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;form&gt;
+  &lt;label for=&quot;name&quot;&gt;이름&lt;/label&gt;
+  &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; placeholder=&quot;이름을 입력하세요&quot;&gt;
+
+  &lt;label for=&quot;area&quot;&gt;청소 구역&lt;/label&gt;
+  &lt;select id=&quot;area&quot; name=&quot;area&quot;&gt;
+    &lt;option value=&quot;class&quot;&gt;교실&lt;/option&gt;
+    &lt;option value=&quot;hall&quot; selected&gt;복도&lt;/option&gt;
+    &lt;option value=&quot;stair&quot;&gt;계단&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;p&gt;성별&lt;/p&gt;
+  &lt;input type=&quot;radio&quot; id=&quot;m&quot; name=&quot;gender&quot; value=&quot;m&quot;&gt;&lt;label for=&quot;m&quot;&gt;남&lt;/label&gt;
+  &lt;input type=&quot;radio&quot; id=&quot;f&quot; name=&quot;gender&quot; value=&quot;f&quot;&gt;&lt;label for=&quot;f&quot;&gt;여&lt;/label&gt;
+
+  &lt;input type=&quot;submit&quot; value=&quot;제출&quot;&gt;
+&lt;/form&gt;</code></pre><hr id="3d1d0408-fe32-8109-bec2-d7ea176b9854" dir="auto"/><h1 id="3d1d0408-fe32-8104-8cba-cd6524c1860a" class="" dir="auto">메인 실습 — 청소당번 뽑기 웹앱 만들고 배포하기</h1><blockquote id="3d1d0408-fe32-8180-92b8-fad3755fd4c3" class="" dir="auto">vibe coding (바이브 코딩)문법을 직접 치는 대신 <strong>ai에게 원하는 걸 말로 설명해서</strong> 코드를 받아내는 방식<p id="3d1d0408-fe32-810e-b332-c77c21c51f23" class="" dir="auto">→ 사람이 하는 일 = 프롬프트 쓰기 + 결과 확인하고 고쳐달라고 하기</p><p id="3d1d0408-fe32-8190-9aba-e23c4d2013eb" class="" dir="auto">→ 프롬프트가 곧 설계도</p></blockquote><p id="3d1d0408-fe32-8108-a2aa-e6ad17b769e9" class="" dir="auto">→ 준비물 (전부 무료, 설치 없이 브라우저만)</p><ol type="1" id="3d1d0408-fe32-8175-b241-fccbb0541b9c" class="numbered-list" start="1" dir="auto"><li>제미나이 : 코드 만들어주는 ai</li></ol><ol type="1" id="3d1d0408-fe32-8117-a1ba-f8eba70d9661" class="numbered-list" start="2" dir="auto"><li>codepen : 코드 붙여넣고 바로 결과 확인</li></ol><ol type="1" id="3d1d0408-fe32-81b0-9d06-de9c1da1244b" class="numbered-list" start="3" dir="auto"><li>github : 파일 올리고 배포(github pages)</li></ol><ol type="1" id="3d1d0408-fe32-8152-86ca-d6fec31a9473" class="numbered-list" start="4" dir="auto"><li>notion : 결과 정리해서 제출</li></ol><hr id="3d1d0408-fe32-8195-84fa-fa1bbe4e6300" dir="auto"/><h3 id="3d1d0408-fe32-81fc-9dab-c96cdb8bfa18" class="" dir="auto">1. 만들 앱 정하기</h3><blockquote id="3d1d0408-fe32-81e3-ab6b-f8db7e9055f3" class="" dir="auto">청소당번 뽑기 앱<p id="3d1d0408-fe32-8117-bb58-dca25ff67c02" class="" dir="auto">— 반 학생 이름을 넣으면 오늘의 당번을 랜덤으로 뽑아주는 앱</p><p id="3d1d0408-fe32-8114-a792-eb02824258df" class="" dir="auto">— 우리 반에서 매번 누가 당번인지 다투는 게 불편해서 이걸로 정함</p></blockquote><h3 id="3d1d0408-fe32-815e-9b8a-d63c838f51ca" class="" dir="auto">2. 프롬프트 입력</h3><blockquote id="3d1d0408-fe32-81f7-9049-f5c29d6798d2" class="" dir="auto">라이브러리를 뭘 쓸지는 <strong>일부러 말하지 않음</strong><p id="3d1d0408-fe32-81d4-8c08-c83f5fb17dda" class="" dir="auto">→ 만들고 싶은 것만 사람 말로 설명</p></blockquote><pre id="3d1d0408-fe32-8194-a735-f15c6017f2cf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">청소당번 뽑기 웹앱을 만들어 줘.
+반 학생 이름을 넣으면 청소당번을 랜덤으로 뽑아 주는 앱이면 좋겠어.
+HTML 파일 하나로 만들어 줘.</code></pre><blockquote id="3d1d0408-fe32-8160-8e59-eb2bb8592ecf" class="" dir="auto">지정한 조건은 딱 하나 — “html 파일 하나로”<p id="3d1d0408-fe32-81cf-8cb4-f4e8fe2ce26d" class="" dir="auto">— codepen에 붙여넣고 github에 올리려면 파일이 하나여야 편해서</p></blockquote><h3 id="3d1d0408-fe32-8185-82f0-ccc4bb75410c" class="" dir="auto">3. 결과 코드</h3><blockquote id="3d1d0408-fe32-8163-8799-dbae8e4267c3" class="" dir="auto">ai가 내린 결론 : <strong>외부 라이브러리 안 씀</strong><p id="3d1d0408-fe32-81c2-8924-dea02722cf18" class="" dir="auto">— 이 정도 기능에 react 같은 건 과하고, cdn 없이도 파일 하나로 열려야 해서</p><p id="3d1d0408-fe32-8125-b9a5-e5d31a04ac94" class="" dir="auto">— 랜덤 뽑기는 fisher-yates 셔플로 충분</p><p id="3d1d0408-fe32-8132-950c-d427ee5722ae" class="" dir="auto">→ 결과물 = html + css + 순수 javascript 한 장</p></blockquote><h3 id="3d1d0408-fe32-8188-b21c-d91a0997e7da" class="" dir="auto">4. codepen에서 확인</h3><p id="3d1d0408-fe32-8141-9952-f39b429354cf" class="" dir="auto">→ codepen.io/pen 접속 → 새 pen 생성</p><p id="3d1d0408-fe32-81c9-95fb-c9bb1c9a023b" class="" dir="auto">→ <code>&lt;style&gt;</code> 안쪽 = css 패널 / <code>&lt;script&gt;</code> 안쪽 = js 패널 / 나머지 = html 패널</p><p id="3d1d0408-fe32-81f9-8a56-d459501b64e4" class="" dir="auto">→ 외부 라이브러리가 없으므로 settings에 추가로 등록할 cdn 주소 없음</p><p id="3d1d0408-fe32-81ce-bc05-cd264d0d76b5" class="" dir="auto">→ f12(개발자 도구) → console 에서 빨간 에러 확인 (1주차에 배운 거 여기서 써먹음)</p><blockquote id="3d1d0408-fe32-813d-b6b6-c2a7e28b56b2" class="" dir="auto">테스트한 것<p id="3d1d0408-fe32-81cd-a405-d4ee595cb1d1" class="" dir="auto">— 이름 없이 추가 → 안내문구만 뜨고 추가 안 됨 (o)</p><p id="3d1d0408-fe32-8109-8d0f-e3d5da256d5d" class="" dir="auto">— “김민준, 이서연, 박도윤” 한 번에 입력 → 3명 등록 (o)</p><p id="3d1d0408-fe32-818b-8cd7-f6ca47dd904d" class="" dir="auto">— 명단 5명인데 7명 뽑기 → 차단됨 (o)</p><p id="3d1d0408-fe32-815d-adf2-f7e95418b4d1" class="" dir="auto">— 2명 뽑기 → 서로 다른 2명 (o)</p><p id="3d1d0408-fe32-8113-aa68-ca03142dbb0e" class="" dir="auto">— 다시 뽑기 반복 → 매번 조합 달라짐 (o)</p></blockquote><blockquote id="3d1d0408-fe32-8181-9c07-c62aecadaa76" class="" dir="auto">고쳐달라고 다시 요청한 것<ol type="1" id="3d1d0408-fe32-812a-a7b7-f239ef43fcd3" class="numbered-list" start="1" dir="auto"><li>처음엔 한 명만 뽑아줌 → 뽑을 인원 수 정할 수 있게</li></ol><ol type="1" id="3d1d0408-fe32-8172-a2fe-f23e1757b6b0" class="numbered-list" start="2" dir="auto"><li>이름을 한 명씩만 넣을 수 있었음 → 쉼표/줄바꿈으로 한 번에</li></ol><ol type="1" id="3d1d0408-fe32-817b-8b50-e71b9bb117f9" class="numbered-list" start="3" dir="auto"><li>새로고침하면 명단 날아감 → 저장되게</li></ol><ol type="1" id="3d1d0408-fe32-81ed-b299-faa5ad8cb783" class="numbered-list" start="4" dir="auto"><li>잘못 넣은 이름 못 지움 → 삭제 버튼 추가</li></ol><p id="3d1d0408-fe32-8191-abf0-ff2ca849f859" class="" dir="auto">→ <strong>한 번에 완성 안 됨. 확인 → 수정요청 → 재확인의 반복이 실제 바이브코딩</strong></p></blockquote><h3 id="3d1d0408-fe32-81fd-bdcd-ff81e84cf5e6" class="" dir="auto">5. github deploy (github pages)로 배포</h3><ol type="1" id="3d1d0408-fe32-8102-a4ac-e5f336215166" class="numbered-list" start="1" dir="auto"><li>코드를 <code>index.html</code> 로 저장<blockquote id="3d1d0408-fe32-8149-92ed-f83dae6d3c70" class="" dir="auto">확장자가 .txt 되지 않게 “모든 파일” 형식으로 저장<p id="3d1d0408-fe32-8102-bf67-e4eb6ea948ca" class="" dir="auto">파일명은 반드시 index.html (첫 화면으로 인식되는 이름)</p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-81e9-b040-cb6c66a4a24c" class="numbered-list" start="2" dir="auto"><li>github.com 로그인 → <strong>New repository</strong><blockquote id="3d1d0408-fe32-8116-b697-d566b4215dc7" class="" dir="auto">repository name 입력 → <strong>public</strong> 선택 → create</blockquote></li></ol><ol type="1" id="3d1d0408-fe32-818d-bf4a-f84dad8ce2a4" class="numbered-list" start="3" dir="auto"><li><strong>Add file → Upload files</strong> 로 index.html 드래그 → <strong>Commit changes</strong></li></ol><ol type="1" id="3d1d0408-fe32-8105-9747-ff08427836fb" class="numbered-list" start="4" dir="auto"><li><strong>Settings → Pages</strong><blockquote id="3d1d0408-fe32-81b1-b73a-fc8c5073f212" class="" dir="auto">Source : Deploy from a branch<p id="3d1d0408-fe32-81b5-abf1-f7e486d86487" class="" dir="auto">Branch : main / (root) → Save</p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-81b7-8aba-c0b62aead300" class="numbered-list" start="5" dir="auto"><li>몇 분 뒤 주소 발급<blockquote id="3d1d0408-fe32-8199-8c34-e1f5f4bf4c1e" class="" dir="auto"><a href="http://dsangmin.github.io/pinball_cleaner_generater2/">배포된 주소로 바로가기</a></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-8119-b331-c098b8166af6" class="numbered-list" start="6" dir="auto"><li>휴대폰으로 링크 열어서 실제로 되는지 확인</li></ol><blockquote id="3d1d0408-fe32-818a-889a-f645f6b90fc4" class="" dir="auto">deploy(배포)란?내 컴퓨터에만 있던 파일을 <strong>항상 켜져 있는 서버에 올려서</strong> 누구나 주소로 접속할 수 있게 만드는 것<p id="3d1d0408-fe32-81c4-a41f-cd626c0434bc" class="" dir="auto">→ 1주차에 배운 client - server 구조에서 내가 드디어 <strong>server 쪽</strong>이 되어본 것</p></blockquote><h3 id="3d1d0408-fe32-8157-a511-ec43c4e6443b" class="" dir="auto">6. 노션에 게시</h3><p id="3d1d0408-fe32-81a8-80d9-f1214f1b037d" class="" dir="auto">→ 배포 링크 + 사용한 프롬프트 + 강의 요약/배운점 정리해서 업로드</p><hr id="3d1d0408-fe32-81ed-a8e6-d0fe716da227" dir="auto"/><p id="3d1d0408-fe32-812f-a2b0-f7e87c2ebc3e" class="" dir="auto">오늘의 배운 점</p><ol type="1" id="3d1d0408-fe32-81d9-ad04-d6956d8488f8" class="numbered-list" start="1" dir="auto"><li>표와 입력 폼의 구조<blockquote id="3d1d0408-fe32-8179-baeb-c5ecb8abd768" class="" dir="auto">table &gt; tr &gt; th·td 의 중첩 구조 / colspan·rowspan으로 칸 합치기<p id="3d1d0408-fe32-8134-98dd-c5bd85aa721b" class="" dir="auto">form 안의 input(type에 따라 모양이 달라짐), select+option, radio는 name으로 묶기</p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-81c4-ae4f-e06829336c0a" class="numbered-list" start="2" dir="auto"><li>바이브코딩의 핵심은 코딩 실력이 아니라 <strong>원하는 걸 정확히 말하는 능력</strong><blockquote id="3d1d0408-fe32-8193-9a81-d068c347e33d" class="" dir="auto">라이브러리를 지정 안 하고 하고 싶은 것만 말했더니 ai가 “이건 라이브러리 필요 없다”는 판단까지 대신 해줌<p id="3d1d0408-fe32-816f-8218-d91b15498bd6" class="" dir="auto">→ 기술을 미리 못 박기보다 문제를 정확히 설명하는 쪽이 결과가 좋았음</p></blockquote></li></ol><ol type="1" id="3d1d0408-fe32-8144-948e-dde63a5abaae" class="numbered-list" start="3" dir="auto"><li>ai가 준 코드를 그대로 믿으면 안 됨<blockquote id="3d1d0408-fe32-81a4-9ae8-c70f95f95e8f" class="" dir="auto">처음 결과물은 한 명만 뽑고 명단도 저장이 안 됐음 → 직접 써봐야 보이는 부족한 점이 있었음</blockquote></li></ol><ol type="1" id="3d1d0408-fe32-8126-9656-d7a7a59235ab" class="numbered-list" start="4" dir="auto"><li>아이디어 → 실제 링크까지 30분<blockquote id="3d1d0408-fe32-813d-98b2-ef2246a6f385" class="" dir="auto">codepen(개발) → index.html 저장 → github pages(배포)<p id="3d1d0408-fe32-8137-960a-c070e585ad8b" class="" dir="auto">이 흐름을 익혀두면 어떤 아이디어든 같은 방식으로 내놓을 수 있음</p></blockquote></li></ol><p id="3d1d0408-fe32-8155-a317-c00885a43ba8" class="" dir="auto">앞으로의 소감</p><blockquote id="3d1d0408-fe32-81a1-b09f-dd8b91b44276" class="" dir="auto">1주차가 웹이 어떻게 생겼는지 “보는” 시간이었다면, 2주차는 직접 “만들어서 남에게 보여주는” 시간이었습니다. 특히 우리 반이 실제로 쓸 수 있는 청소당번 뽑기 앱이 인터넷 주소를 갖게 되어 휴대폰으로도 열리는 걸 확인했을 때가 가장 신기했습니다. 다만 ai가 준 코드를 읽지 못하면 어디를 고쳐 달라고 해야 할지도 모른다는 걸 느껴서, 앞으로 배울 html·css·javascript를 더 열심히 공부해야겠다고 생각했습니다. 감사합니다.</blockquote></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

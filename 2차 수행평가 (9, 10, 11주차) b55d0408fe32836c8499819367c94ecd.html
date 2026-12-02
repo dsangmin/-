@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>2차 수행평가 (9, 10, 11주차)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="b55d0408-fe32-836c-8499-819367c94ecd" class="page sans"><header><h1 class="page-title" dir="auto">2차 수행평가 (9, 10, 11주차)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="3dfd0408-fe32-80c3-b68b-f5d54496b81a" class="" dir="auto">1. 문제 정의</h1><h3 id="3dfd0408-fe32-8008-81f2-f594fc24bf44" class="" dir="auto">왜 이 문제를 선정하게 되었는지?</h3><p id="400d0408-fe32-80ba-b061-c938f0a9e363" class="" dir="auto">요리나 미술, 만들기 활동을 할 때는 손이 젖거나 더러워져 타이머를 조작하기 불편할 수 있다. 시간을 멈추거나 다시 시작하려고 손을 닦으면 작업의 흐름도 끊길 수 있다. 이런 불편을 줄이기 위해 ‘손으로 기기를 만지지 않고 타이머를 조작할 수 있을까?’를 해결할 문제로 선정했다.</p><p id="400d0408-fe32-80e4-9ff0-c2245e74fbda" class="" dir="auto">AI가 손동작을 구분하고 마이크로비트가 타이머 상태를 보여준다면, 손이 바쁜 상황에서도 편리하게 사용할 수 있을 것이라고 생각했다.</p><hr id="3dfd0408-fe32-809e-bdd8-f88ff8a158fd" dir="auto"/><h1 id="3dfd0408-fe32-805c-a574-e76dabb7815a" class="" dir="auto">2. 아이디어 선정 과정에는 어떤 아이디어들이 있었고, 어떤 과정을 통해 선정했나요?</h1><h2 id="3dfd0408-fe32-80d7-94fe-d63bb18e3997" class="" dir="auto">아이디어 탐색</h2><p id="400d0408-fe32-80f0-b5e6-f2d9d681aa6b" class="" dir="auto">캔바 화이트보드에 일상에서 겪을 만한 불편함을 질문으로 정리했다. 그중 비접촉 타이머 조작 문제를 고르고, 같은 문제를 해결하는 세 가지 방법을 생각했다.</p><ul id="400d0408-fe32-8080-85d6-d612aafea133" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>소리로 조작하는 타이머:</strong> ‘시작’, ‘정지’처럼 정해진 말을 AI가 인식하는 방법을 생각했다.</li></ul><ul id="400d0408-fe32-80f8-8114-d5c2ffd3797d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>손동작으로 조작하는 타이머:</strong> 펼친 손과 주먹을 AI가 구분해 타이머를 조작하는 방법을 생각했다.</li></ul><ul id="400d0408-fe32-8081-91cc-e46490d929d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>그림 카드로 조작하는 타이머:</strong> 시작·일시정지 카드의 그림을 AI가 구분하는 방법을 생각했다.</li></ul><h2 id="3dfd0408-fe32-80ad-9b0a-ca31352a3ee7" class="" dir="auto">PMI 분석</h2><p id="400d0408-fe32-8086-af0b-f05bff32fcfc" class="" dir="auto">아이디어를 정리한 뒤 PMI 방식으로 장점, 단점, 흥미로운 점을 비교했다.</p><h4 id="400d0408-fe32-80c5-878c-f4763df3be9e" class="" dir="auto">Plus — 장점</h4><ul id="400d0408-fe32-80af-a004-fb68b84215bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>소리 방식:</strong> 손을 움직이거나 카메라에 보여주지 않고 말로 조작할 수 있다는 장점이 있었다.</li></ul><ul id="400d0408-fe32-80da-af8e-fa3412491713" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>손동작 방식:</strong> 말을 하거나 별도 카드를 준비하지 않고 사용할 수 있고, 주변 소음의 영향을 덜 받는다는 장점이 있었다.</li></ul><ul id="400d0408-fe32-8045-8a0c-eef3dfe21fa3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>그림 카드 방식:</strong> 기능을 그림으로 표현할 수 있어 사용 방법을 전달하기 쉽다는 장점이 있었다.</li></ul><h4 id="400d0408-fe32-80ab-8292-d7bc4420dfe2" class="" dir="auto">Minus — 단점</h4><ul id="400d0408-fe32-809a-a455-f655847f76bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>소리 방식:</strong> 물소리나 음악 때문에 인식이 어려워지거나 다른 사람의 말을 명령으로 오인할 가능성이 있었다.</li></ul><ul id="400d0408-fe32-8069-a892-c6903218588d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>손동작 방식:</strong> 조명, 손의 각도와 가림 정도에 영향을 받을 수 있고, 카메라가 보이는 범위에서 동작해야 했다.</li></ul><ul id="400d0408-fe32-80dd-a504-e9b6f67d0776" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>그림 카드 방식:</strong> 카드를 따로 준비하고 보관해야 하며, 손이 더러우면 카드도 오염될 수 있다는 불편이 있었다.</li></ul><h4 id="400d0408-fe32-80b9-8b8b-f76fcfbbc91f" class="" dir="auto">Interesting — 흥미로운 점</h4><ul id="400d0408-fe32-80b5-bf4f-c39fe5364afa" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>소리 방식:</strong> 사용자마다 편한 명령어나 박수 같은 소리를 선택하게 하면 어떨지 생각했다.</li></ul><ul id="400d0408-fe32-80bd-8832-e4287f6955bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>손동작 방식:</strong> 같은 동작을 일정 시간 유지할 때만 실행하면 의도하지 않은 조작을 줄일 수 있을지 생각했다.</li></ul><ul id="400d0408-fe32-8095-8775-e6c0330c6470" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>그림 카드 방식:</strong> 카드마다 다른 타이머 시간을 연결하면 시간을 직접 입력하는 과정도 줄일 수 있을지 생각했다.</li></ul><h2 id="3dfd0408-fe32-8015-93fd-d70e068582da" class="" dir="auto">최종 선정</h2><p id="3dfd0408-fe32-80e0-9efb-fbe2febaeb07" class="" dir="auto">세 방법을 비교한 뒤 손동작으로 조작하는 타이머를 선정했다. 주변이 시끄러워도 활용할 수 있고, 별도 카드를 준비할 필요가 없다는 점이 해결하려는 문제와 잘 맞았기 때문이다. 마이크로비트의 기본 LED를 이용하면 추가 부품 없이 상태를 표시하도록 만들 수 있다는 점도 고려했다. 프로젝트 이름은 ‘손대지 마!’로 정했다.</p><hr id="3dfd0408-fe32-8042-b60d-c07e6925d082" dir="auto"/><h1 id="3dfd0408-fe32-8019-add7-f01402293a10" class="" dir="auto">3. 앱의 주요 요구사항은 어떻게 기획하였나요?</h1><p id="400d0408-fe32-8012-9281-cefe299cad38" class="" dir="auto">손이 바쁜 상황에서 간단하게 조작할 수 있도록 다음 요구사항을 정했다.</p><p id="400d0408-fe32-80c4-b62e-f085cfdb973d" class="" dir="auto">1. 기본 타이머: 시간을 선택하거나 직접 입력하고, 시작·일시정지·재개·초기화를 할 수 있도록 기획했다.</p><p id="400d0408-fe32-8021-9b17-c65da693e85d" class="" dir="auto">2. AI 모델 연결: Teachable Machine 이미지 모델의 URL을 입력하고, 클래스별 인식 확률과 판단 결과를 확인할 수 있도록 기획했다. 시작과 일시정지에 연결할 클래스도 선택할 수 있도록 했다.</p><p id="400d0408-fe32-80aa-bd8b-fa8388b66e58" class="" dir="auto">3. 두 가지 입력 방식: 실시간 카메라와 이미지 업로드를 제공했다. 이미지 업로드는 분석 버튼을 누를 때 한 번만 판단하도록 기획했다.</p><p id="400d0408-fe32-80d4-a560-fb9466b9b0ca" class="" dir="auto">4. 오작동 방지: 기본 신뢰도 기준을 80%로 정하고, 카메라에서는 같은 결과가 기본 1초 동안 유지되어야 실행하도록 기획했다. 같은 명령이 계속 반복되는 것도 제한했다.</p><p id="400d0408-fe32-807f-85ce-e193bde75c70" class="" dir="auto">5. 마이크로비트 상태 표시: USB로 명령을 전달하고, 기본 LED에 준비·실행·일시정지·완료 상태를 표시하도록 기획했다. AI 없이 통신을 확인할 수 있는 수동 전송 버튼도 넣었다.</p><p id="400d0408-fe32-8053-a059-f1c107826b2e" class="" dir="auto">6. 기록과 오류 안내: 최근 30회의 완료 기록을 브라우저에 저장하고, 모델·카메라·USB 연결에 실패하면 안내하도록 기획했다. AI나 장치가 연결되지 않아도 수동 타이머를 사용할 수 있도록 했다.</p><hr id="3dfd0408-fe32-80be-b7d4-da9490be07f4" dir="auto"/><h1 id="3dfd0408-fe32-80d0-b77a-c0bb55154e0f" class="" dir="auto">3-1. 완성된 앱은 어떤 앱인가요?</h1><p id="400d0408-fe32-8043-b223-ee8809fa897b" class="" dir="auto">‘손대지 마!’는 손동작으로 타이머를 조작하고 마이크로비트 LED로 상태를 확인하도록 만든 웹앱이다. AI의 도움을 받아 HTML, CSS, JavaScript를 하나의 웹앱 파일로 구현하고, 마이크로비트용 코드도 함께 작성했다.</p><p id="400d0408-fe32-808d-88f4-cd1387cf94b3" class="" dir="auto">펼친 손을 시작·재개에, 주먹을 일시정지에 연결하도록 구성했다. 나머지 클래스는 타이머를 조작하지 않도록 했다. 웹 화면에는 남은 시간과 인식 결과를 표시하고, 마이크로비트에는 재생 기호, 일시정지 기호, 완료 체크 등을 표시하도록 코드를 작성했다.</p><p id="400d0408-fe32-805e-9345-ed1b9ef01a4a" class="" dir="auto">모델이 없어도 작동 방식을 살펴볼 수 있는 체험 모드와 수동 버튼을 제공했다. 현재는 웹앱과 시험용 모델을 이용한 검증까지 진행했으며, 실제 손동작 모델의 인식률과 물리 장치의 작동은 추가 확인이 필요하다.</p><hr id="3dfd0408-fe32-804e-af46-f5b2a786cb07" dir="auto"/><h1 id="3dfd0408-fe32-8040-84c3-e7d4d49c153c" class="" dir="auto">4. 구현 과정에서 어려웠던 점과 배웠던 점은 무엇인가요?</h1><p id="400d0408-fe32-80d3-8fb0-cd62e18bf17d" class="" dir="auto">같은 손동작이 반복해서 인식되어도 명령은 불필요하게 반복되지 않도록 만드는 부분이 까다로웠다. 한 번의 인식 결과만 바로 실행하면 평소 작업 동작까지 명령으로 오인할 수 있어, 인식 확률과 동작 유지 시간을 함께 확인하도록 했다.</p><p id="400d0408-fe32-80f2-baa1-df63a293be91" class="" dir="auto">카메라를 끄거나 입력 방식을 바꿀 때 카메라 사용을 종료하고, 모델을 바꾸는 도중 이전 분석 결과가 뒤늦게 타이머를 조작하지 않도록 처리하는 것도 고려했다. USB 연결에 문제가 생겨도 웹 타이머는 계속 사용할 수 있도록 했다.</p><p id="400d0408-fe32-8007-b992-db0177bab93a" class="" dir="auto">이 과정을 통해 AI 모델을 연결하는 것만으로 앱이 완성되는 것은 아니라는 점을 배웠다. 인식 결과를 언제 명령으로 사용할지 정하고, 연결 실패와 입력 변경 같은 상황도 처리해야 사용하기 편한 앱이 된다는 것을 알게 됐다.</p><hr id="3dfd0408-fe32-80ca-847b-d4310fdbaa07" dir="auto"/><h1 id="3dfd0408-fe32-80eb-a2fd-c0e7d11ba3cd" class="" dir="auto">5. 완성 후 스스로 평가해본 결과는 어땠나요?</h1><p id="400d0408-fe32-8017-9bef-dae17d427416" class="" dir="auto">브라우저 자동 검사 13개가 모두 통과했다. 타이머의 시작·일시정지·재개·완료와 기록 저장, 인식 기준 미달 시 명령 차단, 동일 명령 반복 제한, 카메라 사용 종료, USB 오류 대응 등을 확인했다. 이 검사에서는 AI 결과와 카메라·USB 장치를 모의 입력으로 시험했다.</p><p id="400d0408-fe32-8050-9168-fb425fd56e0a" class="" dir="auto">실제 AI 라이브러리와 시험용 모델을 사용하는 검사에서도 모델 불러오기와 이미지 분석 결과가 타이머 시작·일시정지로 이어지는 것을 확인했다. 이를 통해 웹앱의 주요 기능과 연결 흐름을 구현했다고 평가했다.</p><p id="400d0408-fe32-8099-8dcf-d57e75c89f33" class="" dir="auto">다만 시험용 모델의 성공이 실제 손동작 인식 정확도를 뜻하지는 않는다. 실제 모델과 마이크로비트로 다양한 조명·배경·사용자를 시험하고, 명령별 성공 횟수와 오작동 횟수를 기록하는 과정이 남아 있다. 따라서 현재 결과는 웹앱 기능 검증 단계로 평가했다.</p><hr id="3dfd0408-fe32-8097-b864-c3edfc2af834" dir="auto"/><h1 id="3dfd0408-fe32-80b4-afa4-f7eda5118a1e" class="" dir="auto">6. 문제해결과정 프로젝트를 진행하면서 느낀 점</h1><p id="400d0408-fe32-80d6-bb90-e4d466274232" class="" dir="auto">처음에는 눈에 띄는 새로운 아이디어를 찾아야 한다고 생각했지만, 일상에서 겪는 작은 불편함도 프로젝트의 출발점이 될 수 있다는 것을 느꼈다. 같은 문제도 소리, 손동작, 그림 카드처럼 여러 방법으로 해결할 수 있다는 점이 재미있었다.</p><p id="400d0408-fe32-802b-88a6-d7a6fa9c84ea" class="" dir="auto">PMI로 비교하니 마음에 드는 아이디어의 장점뿐 아니라 실제 사용할 때 생길 불편함도 생각하게 됐다. 기획한 내용을 기능으로 구체화하면서 사용자의 상황과 오작동 가능성까지 고려하는 것이 중요하다는 점을 알게 됐다.</p><p id="400d0408-fe32-800d-81a2-e15f18c63fe6" class="" dir="auto">또 프로그램이 시험 환경에서 작동하는 것과 실제 생활에서 편리하게 쓰이는 것은 다르다는 것을 배웠다. 앞으로 실제 모델과 장치를 연결해 사용해 보고, 결과와 의견을 바탕으로 부족한 부분을 개선하고 싶다.</p><hr id="3dfd0408-fe32-80f6-b1b3-dc9f4c0e2a4f" dir="auto"/><h1 id="3dfd0408-fe32-80f0-a407-f08c7fb1d1ca" class="" dir="auto">7. Canva 화이트보드 및 웹사이트 링크</h1><figure id="400d0408-fe32-80ba-aa1b-d8aa4cefc5a4" dir="ltr"><div class="source"><a href="https://canva.link/gt0dvrj92kydpbe">https://canva.link/gt0dvrj92kydpbe</a></div></figure><figure id="40ed0408-fe32-80e3-9a7b-f3328a1dd876" dir="ltr"><div class="source"><a href="https://youtu.be/Bx3yHDVmJY0">https://youtu.be/Bx3yHDVmJY0</a></div></figure><p id="40ed0408-fe32-80f6-884c-c212da413986" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

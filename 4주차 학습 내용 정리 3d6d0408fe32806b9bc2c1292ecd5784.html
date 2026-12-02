@@ -1,0 +1,1217 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>4주차 학습 내용 정리</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3d6d0408-fe32-806b-9bc2-c1292ecd5784" class="page sans"><header><h1 class="page-title" dir="auto">4주차 학습 내용 정리</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><blockquote id="3d6d0408-fe32-807b-b7a0-c11426753641" class="block-color-orange_background" data-notion-highlight="orange_background" dir="auto">주제 - api 배우기</blockquote><p id="3d6d0408-fe32-80d2-892b-dd85be3349be" class="" dir="auto">프롬프트 ——</p><blockquote id="3d6d0408-fe32-80e2-b9f2-f1e4b5239583" class="" dir="auto"><p id="3d6d0408-fe32-808b-805f-e0d5f89f1f8e" class="" dir="auto">급식정보를 제공하는 웹앱을 만들려고 함</p><ul id="3d6d0408-fe32-8056-afbd-e0b527b8df3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">흑미밥</li></ul><ul id="3d6d0408-fe32-802c-be28-eeba3492bd34" class="bulleted-list" dir="auto"><li style="list-style-type:disc">카레라이스</li></ul><ul id="3d6d0408-fe32-8037-8c5d-f00fb42c5afb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">배추김치</li></ul><ul id="3d6d0408-fe32-80ef-ae5a-d3c4b0bc961c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">요구르트</li></ul><ul id="3d6d0408-fe32-801a-b27c-dac7508942b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">치킨너겟</li></ul><p id="3d6d0408-fe32-8008-882f-e38d865f8580" class="" dir="auto">메뉴가 소개될 수 있도록 제작바람<br/>오늘날짜는 9월 9일<br/>html css js 하나로 만들어주세요</p></blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="3d6d0408-fe32-80e2-b642-f8bfccbe6762" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;오늘의 급식&lt;/title&gt;
+    &lt;style&gt;
+        /* 기본 스타일 초기화 */
+        body {
+            font-family: &#x27;Pretendard&#x27;, &#x27;Malgun Gothic&#x27;, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 앱 컨테이너 */
+        .app-container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px 20px;
+            box-sizing: border-box;
+        }
+
+        /* 상단 헤더 영역 */
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #e2e8f0;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: #2d3748;
+            font-weight: 700;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: #4299e1;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 12px;
+            box-shadow: 0 4px 6px rgba(66, 153, 225, 0.2);
+        }
+
+        /* 메뉴 리스트 */
+        .menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            margin-bottom: 12px;
+            background: #f8fafc;
+            border-radius: 16px;
+            border: 1px solid #edf2f7;
+            transition: all 0.2s ease;
+        }
+
+        /* 호버 애니메이션 효과 */
+        .menu-item:hover {
+            transform: translateY(-2px);
+            background: #ebf8ff;
+            border-color: #bee3f8;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .menu-icon {
+            font-size: 28px;
+            margin-right: 16px;
+            background: white;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .menu-name {
+            font-size: 17px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div class=&quot;app-container&quot;&gt;
+        &lt;div class=&quot;header&quot;&gt;
+            &lt;h1&gt;🍱 오늘의 급식&lt;/h1&gt;
+            &lt;div class=&quot;date-badge&quot; id=&quot;date-display&quot;&gt;9월 9일 (수)&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;ul class=&quot;menu-list&quot; id=&quot;menu-list&quot;&gt;
+            &lt;!-- 자바스크립트를 통해 메뉴가 여기에 추가됩니다 --&gt;
+        &lt;/ul&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        // 1. 메뉴 데이터 배열
+        const menuData = [
+            { name: &quot;흑미밥&quot;, icon: &quot;🍚&quot; },
+            { name: &quot;카레라이스&quot;, icon: &quot;🍛&quot; },
+            { name: &quot;치킨너겟&quot;, icon: &quot;🍗&quot; },
+            { name: &quot;배추김치&quot;, icon: &quot;🥬&quot; },
+            { name: &quot;요구르트&quot;, icon: &quot;🥛&quot; }
+        ];
+
+        // 2. DOM 요소 선택
+        const menuListElement = document.getElementById(&#x27;menu-list&#x27;);
+
+        // 3. 데이터를 순회하며 HTML 요소 동적 생성
+        menuData.forEach(item =&gt; {
+            const li = document.createElement(&#x27;li&#x27;);
+            li.className = &#x27;menu-item&#x27;;
+            
+            li.innerHTML = `
+                &lt;div class=&quot;menu-icon&quot;&gt;${item.icon}&lt;/div&gt;
+                &lt;div class=&quot;menu-name&quot;&gt;${item.name}&lt;/div&gt;
+            `;
+            
+            menuListElement.appendChild(li);
+        });
+    &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><hr id="3d6d0408-fe32-8012-9db0-f57303147371" dir="auto"/><blockquote id="3d6d0408-fe32-809f-9b43-c7573a518310" class="" dir="auto"><p id="3d6d0408-fe32-802e-8f83-f1f203631948" class="" dir="auto"><a href="https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530934&amp;MLSV_YMD=20260909">https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530934&amp;MLSV_YMD=20260909</a><br/>위 apiURL을 참고해서, 광덕고등학교 급식정보제공 웹앱을 만들어주세요</p><ol type="1" id="3d6d0408-fe32-80a7-b9b8-f558a5913a4e" class="numbered-list" start="1" dir="auto"><li>별도 apiKey는 필요업소 apiURL만 참고하면 됩니다.</li></ol><ol type="1" id="3d6d0408-fe32-80bc-ab02-d9ec5eb0f6da" class="numbered-list" start="2" dir="auto"><li>이용자가 원하는 날을 지정하면 해당날짜에 급식정보가 제공되게 해주세요</li></ol><ol type="1" id="3d6d0408-fe32-80f2-958b-d6a51b3d791b" class="numbered-list" start="3" dir="auto"><li>XML 파싱하게 해주세요</li></ol><ol type="1" id="3d6d0408-fe32-80d2-9c54-cc53893112d9" class="numbered-list" start="4" dir="auto"><li>html css js 하나로 만들어주세요</li></ol></blockquote><pre id="3d6d0408-fe32-8038-8885-c9b0869eb7a0" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;광덕고등학교 급식 정보&lt;/title&gt;
+    &lt;style&gt;
+        :root {
+            --primary-color: #4A90E2;
+            --bg-color: #F5F7FA;
+            --card-bg: #FFFFFF;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: &#x27;Pretendard&#x27;, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-top: 0;요청하신 조건에 맞추어 광덕고등학교의 급식 정보를 조회할 수 있는 단일 파일(HTML + CSS + JS) 웹앱 코드를 작성했습니다. 
+
+제공해주신 API URL 구조를 바탕으로, 사용자가 날짜를 선택하면 해당 날짜(YYYYMMDD 형식)로 API를 호출하고 반환된 XML 데이터를 파싱하여 화면에 보여줍니다.
+
+아래 코드를 복사하여 `index.html` 등의 이름으로 저장한 후 웹 브라우저에서 실행하시면 됩니다.
+
+```html
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;광덕고등학교 급식 정보&lt;/title&gt;
+    &lt;style&gt;
+        :root {
+            --primary-color: #4CAF50;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --card-bg: #ffffff;
+        }
+        
+        body {
+            font-family: &#x27;Pretendard&#x27;, -apple-system, BlinkMacSystemFont, system-ui, Roboto, &#x27;Helvetica Neue&#x27;, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Noto Sans KR&#x27;, &#x27;Malgun Gothic&#x27;, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .date-picker {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        input[type=&quot;date&quot;] {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type=&quot;date&quot;]:focus {
+            border-color: var(--primary-color);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .meal-result {
+            text-align: left;
+            background: var(--bg-color);
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 150px;
+        }
+
+        .meal-type {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+        }
+
+        .meal-items {
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .loading, .error, .no-data {
+            text-align: center;
+            color: #666;
+            margin-top: 50px;
+        }
+        
+        .error {
+            color: #e53935;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div class=&quot;container&quot;&gt;
+        &lt;h1&gt;광덕고등학교 급식 정보&lt;/h1&gt;
+        
+        &lt;div class=&quot;date-picker&quot;&gt;
+            &lt;input type=&quot;date&quot; id=&quot;dateInput&quot;&gt;
+            &lt;button onclick=&quot;fetchMealInfo()&quot;&gt;급식 조회하기&lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;div id=&quot;resultArea&quot; class=&quot;meal-result&quot;&gt;
+            &lt;div class=&quot;no-data&quot;&gt;날짜를 선택하고 조회 버튼을 눌러주세요.&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        // 오늘 날짜로 기본 세팅
+        window.onload = function() {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, &#x27;0&#x27;);
+            const day = String(today.getDate()).padStart(2, &#x27;0&#x27;);
+            document.getElementById(&#x27;dateInput&#x27;).value = `${year}-${month}-${day}`;
+        };
+
+        function fetchMealInfo() {
+            const dateValue = document.getElementById(&#x27;dateInput&#x27;).value;
+            const resultArea = document.getElementById(&#x27;resultArea&#x27;);
+
+            if (!dateValue) {
+                alert(&quot;날짜를 선택해주세요.&quot;);
+                return;
+            }
+
+            // YYYY-MM-DD 형식을 YYYYMMDD로 변환
+            const formattedDate = dateValue.replace(/-/g, &#x27;&#x27;);
+            
+            // 교육청 코드 J10 (경기도), 학교 코드 7530934 (광덕고)
+            const apiUrl = `[https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530934&amp;MLSV_YMD=$](https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530934&amp;MLSV_YMD=$){formattedDate}`;
+
+            resultArea.innerHTML = &#x27;&lt;div class=&quot;loading&quot;&gt;급식 정보를 불러오는 중입니다...&lt;/div&gt;&#x27;;
+
+            fetch(apiUrl)
+                .then(response =&gt; {
+                    if (!response.ok) {
+                        throw new Error(&#x27;네트워크 응답이 올바르지 않습니다.&#x27;);
+                    }
+                    return response.text();
+                })
+                .then(str =&gt; {
+                    // XML 파싱
+                    const parser = new DOMParser();
+                    const xmlDoc = parser.parseFromString(str, &quot;text/xml&quot;);
+                    
+                    const rows = xmlDoc.getElementsByTagName(&quot;row&quot;);
+
+                    if (rows.length === 0) {
+                        resultArea.innerHTML = &#x27;&lt;div class=&quot;no-data&quot;&gt;해당 날짜의 급식 정보가 없습니다.&lt;br&gt;(주말 또는 방학일 수 있습니다.)&lt;/div&gt;&#x27;;
+                        return;
+                    }
+
+                    let htmlContent = &#x27;&#x27;;
+
+                    // 조식, 중식, 석식 등 여러 끼니가 있을 수 있으므로 반복문 처리
+                    for (let i = 0; i &lt; rows.length; i++) {
+                        const mealName = rows[i].getElementsByTagName(&quot;MMEAL_SC_NM&quot;)[0].textContent; // 급식 식사명 (중식, 석식 등)
+                        let dishName = rows[i].getElementsByTagName(&quot;DDISH_NM&quot;)[0].textContent; // 메뉴 정보
+                        
+                        // API에서 제공하는 &lt;br/&gt; 태그를 웹에서 보기 좋게 처리
+                        // (경우에 따라 알레르기 정보 숫자 등을 정규식으로 제거할 수도 있으나 원본 유지)
+                        dishName = dishName.replace(/&lt;br\/&gt;/g, &#x27;&lt;br&gt;&#x27;);
+
+                        htmlContent += `
+                            &lt;div style=&quot;margin-bottom: 25px;&quot;&gt;
+                                &lt;div class=&quot;meal-type&quot;&gt;${mealName}&lt;/div&gt;
+                                &lt;div class=&quot;meal-items&quot;&gt;${dishName}&lt;/div&gt;
+                            &lt;/div&gt;
+                        `;
+                    }
+
+                    resultArea.innerHTML = htmlContent;
+                })
+                .catch(error =&gt; {
+                    console.error(&#x27;Fetch error:&#x27;, error);
+                    resultArea.innerHTML = &#x27;&lt;div class=&quot;error&quot;&gt;정보를 불러오는 데 실패했습니다.&lt;br&gt;잠시 후 다시 시도해주세요.&lt;/div&gt;&#x27;;
+                });
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><hr id="3d6d0408-fe32-80d4-aeb6-de5160bf55ce" dir="auto"/><blockquote id="3d6d0408-fe32-802e-aa53-f384c02d13fb" class="" dir="auto"><ul id="3d6d0408-fe32-8025-b6ae-c7e905da846f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">급식판 시뮬레이션 기능, 오늘의 급식 평가 기능, 칼로리 표시 및 탄단지 비율<ul id="3d6d0408-fe32-800f-a2e9-d47de292d3d9" class="bulleted-list" dir="auto"><li style="list-style-type:circle">한눈에 알아볼 수 있음 / 따로 이미지를 생성하기 위한 token 혹은 api를 가져와야함</li></ul><ul id="3d6d0408-fe32-806f-83cd-c26ab97cced5" class="bulleted-list" dir="auto"><li style="list-style-type:circle">오늘 급식의 맛에 대한 평가를 바탕으로 다음 급식 선정에 도움을 받을 수 있음 / 사실 없어도 됨</li></ul><ul id="3d6d0408-fe32-8083-a78f-e8fc2c0dfa7e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">건강 관리(식단 관리)를 하고 있는 학생에게 적절한 정보 제공 / 없는 듯</li></ul></li></ul><ul id="3d6d0408-fe32-803c-b713-dd9938b29675" class="bulleted-list" dir="auto"><li style="list-style-type:disc">탄단지 비율 및 칼로리 반영</li></ul><ul id="3d6d0408-fe32-80cb-ace8-db8a483cf380" class="bulleted-list" dir="auto"><li style="list-style-type:disc">학생을 대상으로 탄단지 비율 및 칼로리 반영 표시 → 학생 개인의 식단관리에 도움이 됨</li></ul></blockquote><p id="3d6d0408-fe32-803a-b802-d4cbe14d048e" class="" dir="auto">배포 → <a href="https://dsangmin.github.io/school_lunch/">내가 만든 사이트</a></p><ol type="1" id="3d6d0408-fe32-8044-b569-fe846d75d2b5" class="numbered-list" start="6" dir="auto"><li>상호 피드백</li></ol><table id="3d6d0408-fe32-80b3-9d7b-f960714b48e0" class="simple-table" dir="ltr"><tbody><tr id="3d6d0408-fe32-8078-b0fa-ed8cd3e54e34" dir="ltr"><td id="HBo:" class="">잘된 점</td><td id="WmyS" class="">날짜별 메뉴와 영양 정보를 한 화면에서 확인할 수 있어 편리함</td></tr><tr id="3d6d0408-fe32-80e0-bb3b-df23a2902b5a" dir="ltr"><td id="HBo:" class="">잘된 점</td><td id="WmyS" class="">급식판 형태로 메뉴를 배치해 식단 구성을 쉽게 파악할 수 있음</td></tr><tr id="3d6d0408-fe32-8000-8cfb-ee04c7a6781e" dir="ltr"><td id="HBo:" class="">개선할 점</td><td id="WmyS" class="">알레르기 번호만으로는 의미를 알기 어려우므로 메뉴를 누르면 식재료 이름이 나오면 좋겠음</td></tr><tr id="3d6d0408-fe32-80cc-a31f-f5aa4562afc9" dir="ltr"><td id="HBo:" class="">개선할 점</td><td id="WmyS" class="">휴대폰에서도 긴 메뉴명이 잘 보이는지 확인할 필요가 있음</td></tr></tbody></table><hr id="3d6d0408-fe32-80f9-b8bf-d15b4ae49aed" dir="auto"/><h2 id="3d6d0408-fe32-80fb-9af6-e5227562faf3" class="" dir="auto">7강. CSS 레이아웃</h2><p id="3d6d0408-fe32-80ca-8604-c2253f67f2c6" class="" dir="auto">이번 강의에서는 웹페이지에서 요소의 위치와 크기를 배치하는 <strong>CSS 레이아웃</strong>을 배웠다. 요소 자체의 크기와 여백을 정하는 것에서 나아가, 여러 요소를 어떤 순서와 방향으로 놓을지 다루는 수업이었다.</p><h3 id="3d6d0408-fe32-8039-a899-c471f669e401" class="" dir="auto">display 속성의 차이</h3><p id="3d6d0408-fe32-801e-8781-f84d6ec84aac" class="" dir="auto">display는 요소가 화면에 표시되고 배치되는 방식을 결정한다. 교안에서는 배경색과 테두리를 넣은 예제로 세 가지 방식의 차이를 비교했다.</p><table id="3d6d0408-fe32-80c6-9b9c-f1459a954642" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3d6d0408-fe32-805d-b618-fe5fb035e7de" dir="ltr"><th id="XZaa" class="simple-table-header-color simple-table-header">값</th><th id=":AJ~" class="simple-table-header-color simple-table-header">배치 특징</th><th id=";uVm" class="simple-table-header-color simple-table-header">크기 지정의 특징</th></tr></thead><tbody><tr id="3d6d0408-fe32-80e4-bd53-e53858899be5" dir="ltr"><td id="XZaa" class="">block</td><td id=":AJ~" class="">일반적인 흐름에서 새 줄에 놓이며, 기본적으로 사용 가능한 너비를 채운다.</td><td id=";uVm" class="">width와 height로 크기를 조절할 수 있다.</td></tr><tr id="3d6d0408-fe32-80c8-8af6-fc5b6299ccfc" dir="ltr"><td id="XZaa" class="">inline</td><td id=":AJ~" class="">글자처럼 같은 줄에 이어서 놓인다.</td><td id=";uVm" class="">일반적인 텍스트 인라인 요소에는 width와 height가 적용되지 않는다.</td></tr><tr id="3d6d0408-fe32-8079-b5bc-c2db917093d6" dir="ltr"><td id="XZaa" class="">inline-block</td><td id=":AJ~" class="">같은 줄에 놓이면서 하나의 박스처럼 동작한다.</td><td id=";uVm" class="">너비와 높이를 지정할 수 있어 일정한 크기의 링크를 만들기 편하다.</td></tr></tbody></table><p id="3d6d0408-fe32-8041-b71e-eecc71485354" class="" dir="auto">예제에서는 &lt;a&gt; 태그에 display: inline-block을 적용하고 너비, 안쪽 여백, 테두리를 지정해 링크를 버튼처럼 표현했다. 겉모양이 버튼처럼 바뀌어도 해당 요소는 여전히 링크라는 점을 구분할 수 있다.</p><h3 id="3d6d0408-fe32-8034-bfba-cec91952fecb" class="" dir="auto">Flexbox로 여러 요소 배치하기</h3><p id="3d6d0408-fe32-804f-afe8-c5230d731f3c" class="" dir="auto">여러 카드를 나란히 배치하려면 카드를 감싼 <strong>부모 요소</strong>에 display: flex를 적용한다. 부모가 flex 컨테이너가 되고, 그 바로 아래 자식 요소들이 flex 항목이 된다. 기본 방향에서는 카드가 가로로 배치된다.</p><pre id="3d6d0408-fe32-8073-afa5-c38d6f872cdf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">.cards {
+  display: flex;
+  gap: 12px;
+}</code></pre><p id="3d6d0408-fe32-80af-b60a-edb731ca3492" class="" dir="auto">자식 카드에만 display: flex를 적용하면 그 카드 내부의 요소 배치에 영향을 주므로, 형제 카드들을 나란히 놓으려는 목적과는 다르다.</p><h3 id="3d6d0408-fe32-8052-b14c-e3bb65131fbb" class="" dir="auto">justify-content로 공간 조절하기</h3><p id="3d6d0408-fe32-80e5-b44d-d1fc4781dd1d" class="" dir="auto">justify-content는 주축 방향으로 항목을 정렬하고 남는 공간을 배분한다. 교안에서 다룬 space-between은 첫 항목과 마지막 항목을 양끝에 놓고, 나머지 공간을 항목 사이에 나눈다.</p><p id="3d6d0408-fe32-8035-b0d6-c2e9376f2614" class="" dir="auto">강의의 적용 과제는 기존 홈페이지의 메뉴와 카드 영역에 Flexbox를 사용하고, 세 개 이상의 카드를 가로로 배치하는 것이었다. 여기에 카드의 너비, 안쪽 여백, 테두리를 조절해 자신의 콘텐츠를 담도록 구성되어 있었다.</p><hr id="3d6d0408-fe32-808e-ab10-d96012db2426" dir="auto"/><h2 id="3d6d0408-fe32-80ae-be5e-f81f79801a04" class="" dir="auto">8강. Flexbox 심화</h2><p id="3d6d0408-fe32-80ac-a54a-e28d8b3d03b8" class="" dir="auto">이번 강의에서는 Flexbox의 기본 사용법에서 더 나아가, <strong>배치 방향·정렬·항목 사이 간격</strong>을 조절하는 방법을 배웠다. 마지막에는 이 속성들을 함께 사용해 프로필 카드를 구성하도록 되어 있었다.</p><h3 id="3d6d0408-fe32-80aa-ac35-d1ebb1bbd3f6" class="" dir="auto">flex-direction으로 방향 정하기</h3><p id="3d6d0408-fe32-802b-8e6a-eb955b185371" class="" dir="auto">부모 요소에 flex-direction: row를 지정하면 일반적인 가로쓰기 문서에서 항목이 가로로 놓이고, column을 지정하면 세로로 놓인다. 교안에서는 과목 카드의 방향을 바꾸어 비교한 뒤, 메뉴 링크를 위에서 아래로 쌓는 예제로 확장했다.</p><h3 id="3d6d0408-fe32-80b5-ab44-febc06309684" class="" dir="auto">justify-content와 align-items 구분하기</h3><p id="3d6d0408-fe32-80ab-8e7a-fa8182af1a31" class="" dir="auto">두 속성은 모두 정렬과 관련되지만 기준으로 삼는 축이 다르다.</p><table id="3d6d0408-fe32-80ab-a1c7-ce29a694236a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3d6d0408-fe32-80bc-a2e5-eb8a76d0861c" dir="ltr"><th id="ppaE" class="simple-table-header-color simple-table-header">속성</th><th id="\}g:" class="simple-table-header-color simple-table-header">기준</th><th id="D=ER" class="simple-table-header-color simple-table-header">row일 때</th><th id="KSET" class="simple-table-header-color simple-table-header">column일 때</th></tr></thead><tbody><tr id="3d6d0408-fe32-80d8-9f37-cc3fe46c21b1" dir="ltr"><td id="ppaE" class="">justify-content</td><td id="\}g:" class="">주축</td><td id="D=ER" class="">가로 방향 정렬</td><td id="KSET" class="">세로 방향 정렬</td></tr><tr id="3d6d0408-fe32-8054-87bb-e21110da9d8c" dir="ltr"><td id="ppaE" class="">align-items</td><td id="\}g:" class="">교차축</td><td id="D=ER" class="">세로 방향 정렬</td><td id="KSET" class="">가로 방향 정렬</td></tr></tbody></table><p id="3d6d0408-fe32-80fa-a95c-f24941606c77" class="" dir="auto">위 방향 구분은 교안처럼 일반적인 가로쓰기 문서를 기준으로 한다. 따라서 justify-content를 항상 가로 정렬이라고 외우기보다, flex-direction에 따라 주축이 달라진다고 이해하는 것이 정확하다.</p><p id="3d6d0408-fe32-800d-9c49-c2494c5639b6" class="" dir="auto">justify-content의 flex-start, center, flex-end, space-between 값을 바꾸면 항목이 시작점, 가운데, 끝점에 모이거나 양끝으로 퍼진다. 이때 <strong>부모 안에 남는 공간이 있어야 정렬 차이가 잘 보인다.</strong> 교안에서는 자식의 flex: 1을 잠시 제거하고 너비를 지정해 각 값을 비교하도록 했다. 항목이 공간을 이미 모두 차지하면 나눌 여유 공간이 없기 때문이다.</p><p id="3d6d0408-fe32-80f0-b68a-f9a8fe53d690" class="" dir="auto">가운데 정렬 예제에서는 부모의 높이를 지정한 뒤 두 정렬 속성에 모두 center를 적용했다. 높이를 지정하면 세로로 남는 공간이 생겨 가운데 정렬 결과를 확인하기 쉽다.</p><pre id="3d6d0408-fe32-80cf-93b0-f2cab98fbb43" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">.frame {
+  display: flex;
+  height: 280px;
+  justify-content: center;
+  align-items: center;
+}</code></pre><h3 id="3d6d0408-fe32-8038-b768-e535b6b6a3cb" class="" dir="auto">gap과 프로필 카드 구성</h3><p id="3d6d0408-fe32-80f4-aa13-f60e22f41e4f" class="" dir="auto">gap은 항목과 항목 사이의 간격을 정한다. 카드마다 바깥 여백을 따로 넣지 않고 부모에서 간격을 한 번에 관리할 수 있다. 컨테이너 바깥이나 테두리와 항목 사이의 여백을 만드는 속성은 아니라는 점도 구분해야 한다.</p><p id="3d6d0408-fe32-8007-90b2-d5ef7a91ffb4" class="" dir="auto">프로필 카드 예제에서는 아바타, 이름·소개 영역, 버튼을 가로로 놓고 세로 가운데를 맞췄다. 소개 영역에는 flex: 1을 적용해 남는 공간을 차지하도록 했다. 확장 과제로는 세로형 프로필 카드로 바꾸거나 팀원 소개 카드로 늘리는 활동이 제시되었다.</p><hr id="3d6d0408-fe32-80f3-aae3-d89b723bd044" dir="auto"/><h2 id="3d6d0408-fe32-8096-bd04-d5bb42e7c97b" class="" dir="auto">9강. 반응형 웹</h2><p id="3d6d0408-fe32-80de-a895-c06a91de02b0" class="" dir="auto">이번 강의에서는 <strong>하나의 HTML 구조를 유지하면서 화면 너비에 따라 CSS를 다르게 적용하는 반응형 웹</strong>을 배웠다. 넓은 화면에서는 메뉴와 카드를 가로로 배치하고, 좁은 화면에서는 세로로 바꾸어 읽기 편한 홈페이지를 만드는 것이 중심 내용이었다.</p><h3 id="3d6d0408-fe32-80c0-bd17-e2253f20fc61" class="" dir="auto">미디어 쿼리로 조건에 따라 스타일 적용하기</h3><p id="3d6d0408-fe32-8060-966e-c99d2ba7b58e" class="" dir="auto">@media는 특정 조건을 만족할 때만 CSS 규칙을 적용하는 문법이다. 교안의 @media (max-width: 600px)는 화면의 표시 영역인 뷰포트 너비가 <strong>600px 이하</strong>일 때 해당 스타일을 적용한다.</p><table id="3d6d0408-fe32-809f-bbf3-ddefcd69510c" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3d6d0408-fe32-80a4-8edf-cdf98351073e" dir="ltr"><th id="UFEz" class="simple-table-header-color simple-table-header">조건</th><th id="mumt" class="simple-table-header-color simple-table-header">의미</th></tr></thead><tbody><tr id="3d6d0408-fe32-80f2-8514-dee57f44343b" dir="ltr"><td id="UFEz" class="">max-width: 600px</td><td id="mumt" class="">너비가 600px보다 작거나 같을 때</td></tr><tr id="3d6d0408-fe32-807f-9151-d76c30c413d0" dir="ltr"><td id="UFEz" class="">min-width: 600px</td><td id="mumt" class="">너비가 600px보다 크거나 같을 때</td></tr></tbody></table><p id="3d6d0408-fe32-803b-80d7-ea1460e1e5ac" class="" dir="auto">첫 예제는 너비가 줄어들면 배경색이 바뀌도록 하는 것이었다. 다음 예제에서는 작은 화면에서 제목 글자 크기를 줄여, 조건에 따라 다른 스타일이 적용되는 것을 확인하도록 했다.</p><p id="3d6d0408-fe32-8049-a8fd-ca7820295182" class="" dir="auto">여기서 미디어 쿼리 안의 max-width는 <strong>스타일을 적용할 조건</strong>이다. 특정 요소의 최대 너비를 제한하는 일반 CSS 선언인 max-width: 600px;와 사용 위치와 역할이 다르다.</p><h3 id="3d6d0408-fe32-8067-939e-d151d25a23b5" class="" dir="auto">Flexbox와 미디어 쿼리 결합하기</h3><p id="3d6d0408-fe32-802d-8021-f8d8d8305861" class="" dir="auto">기본 스타일에서는 부모에 display: flex를 적용해 카드를 가로로 놓고, 좁은 화면 조건 안에서 flex-direction: column으로 바꾸면 같은 HTML을 세로형으로 보여줄 수 있다.</p><pre id="3d6d0408-fe32-80b1-868b-c903c82d7e89" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">.cards {
+  display: flex;
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .cards {
+    flex-direction: column;
+  }
+}</code></pre><p id="3d6d0408-fe32-800c-b794-e3de3a3eb801" class="" dir="auto">메뉴도 같은 원리로 화면 너비에 따라 가로·세로 배치를 바꾼다. 강의에서는 메뉴와 카드의 방향을 바꾸고 작은 화면에서 제목 크기도 줄이도록 했다.</p><h3 id="3d6d0408-fe32-8011-a7c6-ea68442bba33" class="" dir="auto">반응형 홈페이지 확인하기</h3><p id="3d6d0408-fe32-80d2-983d-f58b76a88c9f" class="" dir="auto">최종 과제는 이전에 만든 홈페이지를 넓은 화면과 좁은 화면에서 모두 읽기 좋게 수정하는 것이었다. 확인할 내용은 다음과 같다.</p><ul id="3d6d0408-fe32-80e3-803d-e733fe4acb12" class="bulleted-list" dir="auto"><li style="list-style-type:disc">하나의 HTML 구조를 사용한다.</li></ul><ul id="3d6d0408-fe32-8095-9495-fbbe2651f8b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">메뉴와 카드의 부모에 Flexbox를 적용한다.</li></ul><ul id="3d6d0408-fe32-80d0-9f33-e81ec5a583ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">600px 이하 조건에서 메뉴와 카드를 세로로 배치한다.</li></ul><ul id="3d6d0408-fe32-80c4-a6da-fbb02b889ce1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">작은 화면에서는 제목 크기를 줄인다.</li></ul><ul id="3d6d0408-fe32-8001-9e5e-d904e17f094c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">넓은 화면과 좁은 화면을 각각 확인한다.</li></ul><p id="3d6d0408-fe32-80f1-a76b-ce45c71f6ea2" class="" dir="auto">제출 항목은 CodePen 링크, 넓은 화면과 좁은 화면의 캡처 각 한 장, 학습 기록이었다. 추가 과제로는 900px 기준의 태블릿용 조건을 만들거나 모바일에서 카드의 안쪽 여백을 줄이는 활동이 제시되었다.</p><hr id="3d6d0408-fe32-8096-9608-d4b6f1acde7a" dir="auto"/><h2 id="3d6d0408-fe32-80cc-b5b6-f45e42481dde" class="" dir="auto">종합 정리</h2><h3 id="3d6d0408-fe32-800b-bc5e-d980681d4952" class="" dir="auto">배운 점</h3><p id="3d6d0408-fe32-8095-b3c3-fba4db624db1" class="" dir="auto">7강부터 9강까지의 내용을 통해 요소의 배치 방식을 정하는 것에서 시작해, 정렬과 간격을 조절하고 화면 크기에 맞게 배치를 바꾸는 과정까지 연결해서 이해했다. block, inline, inline-block의 차이를 익히고, 여러 요소를 함께 배치할 때는 Flexbox를 사용할 수 있다는 점을 배웠다.</p><p id="3d6d0408-fe32-80d2-a0fc-fd270c71d1b6" class="" dir="auto">가장 중요한 것은 부모와 자식의 관계를 먼저 파악하는 것이었다. 여러 카드를 나란히 배치하려면 개별 카드가 아니라 카드를 감싼 부모에 display: flex를 적용해야 한다. 이후 flex-direction으로 방향을 정하고, justify-content와 align-items로 각 축의 정렬을 조절하며, gap으로 항목 사이의 간격을 설정할 수 있다.</p><p id="3d6d0408-fe32-80c7-97d2-cf6a02ff1eb1" class="" dir="auto">정렬 속성의 효과는 남는 공간과도 관련된다는 점을 배웠다. 자식에 flex: 1이 적용되어 공간을 모두 사용하고 있다면 justify-content 값을 바꿔도 차이가 잘 보이지 않을 수 있다. 따라서 예상한 배치가 나오지 않을 때는 속성 이름만 확인하기보다 부모의 크기, 자식의 크기, 배치 방향을 함께 살펴봐야 한다.</p><p id="3d6d0408-fe32-802f-94e0-fb27b8ba0e5d" class="" dir="auto">반응형 웹에서는 이 원리를 미디어 쿼리와 연결한다. 하나의 HTML을 유지하면서 특정 너비 이하에서 카드와 메뉴를 세로로 바꾸고 글자 크기를 조절할 수 있다. 반응형 디자인은 화면을 그대로 축소하는 것이 아니라, 화면 크기에 맞게 읽고 사용하기 편한 배치를 선택하는 것이라는 점을 이해했다.</p><h3 id="3d6d0408-fe32-800f-a7a8-f11dca07cbd9" class="" dir="auto">느낀 점</h3><p id="3d6d0408-fe32-8018-a81b-dd8f345d4ae5" class="" dir="auto">이번 수업을 정리하면서 세 강의가 따로 떨어진 내용이 아니라 하나의 화면을 완성해 가는 과정이라는 생각이 들었다. 처음에는 요소를 가로로 놓는 방법을 익히고, 다음에는 위치와 간격을 조절하며, 마지막에는 화면이 좁아졌을 때도 내용을 읽기 좋게 바꾼다. 각각의 속성을 외우는 것보다 왜 필요한지 연결해서 보니 역할이 더 분명해졌다.</p><p id="3d6d0408-fe32-802b-a2b3-e1ac7fd3bab8" class="" dir="auto">특히 flex: 1 때문에 정렬 차이가 보이지 않을 수 있다는 설명이 기억에 남는다. 화면이 예상대로 바뀌지 않으면 코드가 틀렸다고 생각하기 쉽지만, 실제로는 다른 속성이나 공간의 크기가 영향을 주고 있을 수도 있다. 앞으로는 여러 값을 한꺼번에 바꾸기보다 한 가지씩 수정하면서 어떤 조건 때문에 결과가 달라지는지 확인하고 싶다.</p><p id="3d6d0408-fe32-80b0-8128-d3c19d020f70" class="" dir="auto">또한 컴퓨터에서 보기 좋은 페이지가 휴대폰에서도 편리한 것은 아니라는 점을 느꼈다. 만든 사람의 화면에서만 확인하고 끝내면 실제 사용자가 겪는 불편을 놓칠 수 있다. 다음에는 화면 너비를 직접 줄이고 늘려 보면서 메뉴와 카드가 언제부터 읽기 어려워지는지 확인하고, 그 결과를 기준으로 배치와 간격을 조절해 보고 싶다.</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

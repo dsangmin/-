@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>로봇 자동화 시스템 설계 실습 </title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="8bfd0408-fe32-82ff-9706-8184516532a2" class="page sans"><header><h1 class="page-title" dir="auto">로봇 자동화 시스템 설계 실습 </h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h3 id="41cd0408-fe32-812f-8b7b-e2b9e8b340a2" class="" dir="auto">1. 문제인식 및 제작동기(자세히)</h3><p id="41cd0408-fe32-81fb-82ba-fcad835e07e2" class="" dir="auto">산업 현장이나 실험실에는 무거운 물건을 반복해서 옮기거나, 뜨거운 물질·화학 약품처럼 사람이 직접 다루기 위험한 작업을 수행해야 하는 상황이 많다. 사람이 같은 동작을 오랜 시간 반복하면 피로가 쌓여 집중력이 떨어지고, 이로 인해 실수나 안전사고가 발생하기 쉽다.</p><p id="41cd0408-fe32-81ba-aa95-df96b4ef4b9f" class="" dir="auto">이러한 문제를 해결하기 위해 사람의 팔과 손가락 움직임을 대신하여 물체를 집고 원하는 위치로 옮길 수 있는 4축 서보모터 로봇팔 장치 시스템을 설계하고자 하였다. 실제 장비를 제작하기 전, Arduino Uno R3와 팅커캐드 회로 시뮬레이터를 이용해 <strong>입력 → 처리 과정 → 출력 → 피드백</strong>으로 이어지는 자동화 시스템의 기본 구조를 직접 구현하고 검증해 보는 것이 이번 실습의 동기이다.</p><h3 id="41cd0408-fe32-81e6-be8d-e74607550919" class="" dir="auto">2. 아이디어 탐색 및 선정 과정(어떻게 위의 문제를 해결하고자 노력했는지 과정 자세히)</h3><ol type="1" id="41cd0408-fe32-813f-a555-f140faf51f94" class="numbered-list" start="1" dir="auto"><li><strong>필요한 움직임 분석</strong>: 로봇팔이 물체를 집어 다른 곳으로 옮기려면 좌우로 도는 회전(베이스), 팔을 앞뒤·위아래로 뻗는 움직임(어깨, 팔꿈치), 물체를 잡았다 놓는 동작(집게)까지 최소 <strong>4개의 관절</strong>이 필요하다고 정리하였다.</li></ol><ol type="1" id="41cd0408-fe32-81ee-b66f-f2888e1bd56f" class="numbered-list" start="2" dir="auto"><li><strong>조종 방식 비교 및 탐색</strong>:<ul id="41cd0408-fe32-819f-a309-f963f82d9fa7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>방안 A (키보드 숫자 입력 방식)</em>: 컴퓨터로 각도 숫자를 직접 입력하는 방식은 정확하지만, 물체 위치를 보면서 실시간으로 자연스럽게 움직이기 불편하다.</li></ul><ul id="41cd0408-fe32-81f2-9004-e7f51aec4356" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>방안 B (조이스틱 또는 버튼 방식)</em>: 조이스틱은 손을 떼면 스프링 때문에 가운데(중립)로 돌아와 물체를 집은 상태를 유지하기 어렵다. 버튼 방식은 관절마다 올림/내림 버튼이 2개씩 총 8개가 필요해 회로가 복잡해진다.</li></ul><ul id="41cd0408-fe32-8132-a025-f01a4210dfcb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>방안 C (10kΩ 가변저항 4개 다이얼 방식)</em>: 다이얼 1개가 로봇팔 관절 1개와 1:1로 연결되어 움직임을 직관적으로 예측할 수 있으며, 손을 떼어도 다이얼이 돌아가지 않아 로봇팔 자세를 그대로 유지할 수 있다.</li></ul></li></ol><ol type="1" id="41cd0408-fe32-8154-b700-de4bbba8139b" class="numbered-list" start="3" dir="auto"><li><strong>최종 선정</strong>: 조작이 쉽고 자세 유지가 확실하며 회로 구성도 깔끔한 <strong>방안 C(아두이노 + 서보모터 4개 + 가변저항 4개)</strong>를 최종 설계안으로 선정하였다. 또한 틴커캐드에서 회로를 구성하면서 여러 개의 모터를 동시에 돌릴 때 전력이 부족해질 수 있다는 점을 확인하여, 외부 5V 전원과 커패시터를 추가하는 방향으로 회로를 보완하였다.</li></ol><h3 id="41cd0408-fe32-810f-8fa3-fdad3580deb0" class="" dir="auto">3. 구성한 시스템의 회로도(회로도 캡쳐 후 설명, 왜 비슷한 기능을 하는 전자소자 중에 이 부품을 골랐는지 등등)</h3><figure id="425d0408-fe32-8044-8599-fa696609bd77" class="image" data-notion-image="image%201.png" dir="ltr"><a href="image%201.png"><img style="width:703.96875px" src="image%201.png"/></a></figure><h4 id="41cd0408-fe32-819c-8dce-c75fb39eca2b" class="" dir="auto">사용 부품 및 핀 연결(Pinout)</h4><table id="41cd0408-fe32-818b-a549-d5939833c1b3" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41cd0408-fe32-815e-a5ff-e6cc87aa1f77" dir="ltr"><th id="H}\P" class="simple-table-header-color simple-table-header">로봇팔 관절 (축)</th><th id="_x&gt;k" class="simple-table-header-color simple-table-header">가변저항 입력 핀</th><th id="eEF_" class="simple-table-header-color simple-table-header">서보모터 출력 핀 (PWM)</th><th id="IrS=" class="simple-table-header-color simple-table-header">서보 전원 연결</th></tr></thead><tbody><tr id="41cd0408-fe32-81b3-a45e-d31f73973b49" dir="ltr"><td id="H}\P" class=""><strong>1축: 베이스</strong></td><td id="_x&gt;k" class="">A0</td><td id="eEF_" class="">D3 (~3)</td><td id="IrS=" class="">외부 5V (+) / 공통 GND</td></tr><tr id="41cd0408-fe32-81fd-ace8-cb2b8c04cf28" dir="ltr"><td id="H}\P" class=""><strong>2축: 어깨</strong></td><td id="_x&gt;k" class="">A1</td><td id="eEF_" class="">D5 (~5)</td><td id="IrS=" class="">외부 5V (+) / 공통 GND</td></tr><tr id="41cd0408-fe32-81b6-ba6c-c60b2993ba95" dir="ltr"><td id="H}\P" class=""><strong>3축: 팔꿈치</strong></td><td id="_x&gt;k" class="">A2</td><td id="eEF_" class="">D6 (~6)</td><td id="IrS=" class="">외부 5V (+) / 공통 GND</td></tr><tr id="41cd0408-fe32-815e-91a0-d66cbaae9202" dir="ltr"><td id="H}\P" class=""><strong>4축: 집게 </strong></td><td id="_x&gt;k" class="">A3</td><td id="eEF_" class="">D9 (~9)</td><td id="IrS=" class="">외부 5V (+) / 공통 GND</td></tr></tbody></table><ul id="41cd0408-fe32-81ad-b8b9-d093ef8e76b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>가변저항 연결</strong>: 4개의 10kΩ 가변저항 양 끝 다리는 아두이노의 5V와 GND에 연결하고, 가운데 다리는 아날로그 입력 핀 A0~A3에 각각 연결한다.</li></ul><ul id="41cd0408-fe32-8189-9ef6-c89650aa7e1c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>전원 분리 및 공통 접지(GND)</strong>: 서보모터 4개가 한꺼번에 움직이면 큰 전류가 필요하므로 서보모터의 전원(+)은 외부 5V 어댑터에 연결하고, 전압이 갑자기 출렁이는 것을 막기 위해 470~1000µF 커패시터를 병렬로 연결한다. 이때 외부 전원의 선과 아두이노의 GND를 반드시 하나로 묶어 주어야 제어 신호가 정상적으로 전달된다.</li></ul><h4 id="41cd0408-fe32-812f-a27e-e567acfff0ae" class="" dir="auto">비슷한 전자소자 중 해당 부품을 고른 이유</h4><ol type="1" id="41cd0408-fe32-81b2-8a23-dbd7f38e438b" class="numbered-list" start="1" dir="auto"><li><strong>구동기: 서보모터 vs 일반 DC 모터 vs 스텝모터</strong><ul id="41cd0408-fe32-81da-957d-d44439682092" class="bulleted-list" dir="auto"><li style="list-style-type:disc">일반 DC 모터는 계속 빙글빙글 돌기만 할 뿐 내가 원하는 정확한 각도(예: 45°, 90°)에서 멈추게 하기가 어렵다. 스텝모터는 정밀하게 각도를 제어할 수 있지만 크기가 무겁고 별도의 구동 드라이버 칩이 필요하다.</li></ul><ul id="41cd0408-fe32-81b4-92c7-e6d7a081db5e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">반면 <strong>서보모터</strong>는 내부에 감속 기어와 현재 각도를 확인하는 장치가 들어 있어, 신호선 1개만 연결하면 0°~180° 사이의 원하는 각도로 정확히 이동하고 그 자세를 유지할 수 있어 로봇팔 관절에 가장 적합하다. 무게가 많이 실리는 어깨·팔꿈치 축에는 플라스틱 기어(SG90)보다 튼튼한 금속 기어(MG90S)를 사용하였다.</li></ul></li></ol><ol type="1" id="41cd0408-fe32-8143-8a9e-e0d8ad8b4ec1" class="numbered-list" start="2" dir="auto"><li><strong>입력장치: 10kΩ 가변저항 vs 조이스틱 vs 푸시버튼</strong><ul id="41cd0408-fe32-81c2-b71e-c731cfc83f60" class="bulleted-list" dir="auto"><li style="list-style-type:disc">조이스틱은 손을 놓으면 제자리로 돌아오기 때문에 물건을 집은 상태를 유지하기 어렵고, 버튼은 핀을 너무 많이 차지한다. <strong>10kΩ 가변저항</strong>은 돌린 각도 그대로 위치가 고정되며, 적당한 저항값 덕분에 전류 낭비 없이 안정적인 전압 신호를 아두이노에 보낼 수 있어 선택하였다.</li></ul></li></ol><ol type="1" id="41cd0408-fe32-81eb-a197-ebb91845550d" class="numbered-list" start="3" dir="auto"><li><strong>전원: 외부 5V 전원(+커패시터) vs 아두이노 5V 핀 직접 연결</strong><ul id="41cd0408-fe32-81f5-ac7c-fac0dae14f78" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SG90 서보모터 1개가 힘을 받을 때 최대 약 650mA의 전류를 쓰므로, 4개가 동시에 움직이면 약 2.6A가 필요하다. 아두이노 보드의 5V 핀은 보통 약 500mA까지만 버틸 수 있어 모터를 직접 꽂으면 보드가 꺼지거나 재부팅된다. 따라서 모터 전용 외부 5V 전원을 따로 연결하였다.</li></ul></li></ol><h3 id="41cd0408-fe32-8115-a330-c2bad4ef2290" class="" dir="auto">4. 구성한 시스템의 코드(코드 부분이 상세히 드러나게 캡쳐, 코드를 구성한 과정과 이유에 대해서 서술)</h3><h4 id="41cd0408-fe32-81a1-8ee5-f4699d503d7f" class="" dir="auto">코드를 구성한 과정과 이유</h4><figure id="425d0408-fe32-801f-bf84-d9df34873c04" class="image" data-notion-image="image%202.png" dir="ltr"><a href="image%202.png"><img style="width:621.96875px" src="image%202.png"/></a></figure><ol type="1" id="41cd0408-fe32-8177-bbe8-efa29884e607" class="numbered-list" start="1" dir="auto"><li><strong>배열과 for 반복문 활용</strong>: 4개의 가변저항과 서보모터를 각각 따로 코딩하면 코드가 4배로 길어지고 수정하기 어렵다. 따라서 핀 번호와 각도 설정을 배열로 묶어 for 문으로 한 번에 처리하도록 구성하였다.</li></ol><ol type="1" id="41cd0408-fe32-8144-838d-fa77bf76a8e5" class="numbered-list" start="2" dir="auto"><li><strong>초기 기본 자세(90°) 정렬</strong>: 전원이 켜지자마자 로봇팔이 엉뚱한 방향으로 꺾이는 것을 막기 위해 setup()에서 모든 관절을 가운데 각도인 90°로 먼저 맞춘 뒤, 현재 가변저항 값으로 평균 계산 배열을 미리 채워 넣었다.</li></ol><ol type="1" id="41cd0408-fe32-8115-9e80-c3ac69e80c00" class="numbered-list" start="3" dir="auto"><li><strong>이동평균 필터 적용</strong>: 가변저항에서 들어오는 전기 신호는 미세하게 흔들릴 수 있다. 이를 해결하기 위해 가장 최근에 측정한 값 10개의 평균(avgRaw)을 구해 신호가 갑자기 튀는 현상을 부드럽게 완화하였다.</li></ol><ol type="1" id="41cd0408-fe32-81ff-9e25-edf42ba366d1" class="numbered-list" start="4" dir="auto"><li><strong>map()과 constrain() 함수 사용</strong>: analogRead()로 읽은 0~1023 범위의 숫자를 서보모터가 움직일 수 있는 0°~180° 각도로 비례 변환하기 위해 map()을 사용하였고, 혹시라도 범위를 벗어난 값이 들어가 기어가 고장 나지 않도록 constrain()으로 최소·최대 각도를 안전하게 제한하였다.</li></ol><ol type="1" id="41cd0408-fe32-8125-9ec0-f21dcc8c0098" class="numbered-list" start="5" dir="auto"><li><strong>데드밴드 설정</strong>: 가변저항을 가만히 두어도 센서값이 ±1° 정도 미세하게 변하면 모터가 계속 덜덜 떨리는 현상이 생긴다. 이전 각도와 2° 이상 차이가 날 때만 모터를 움직이도록 조건문(if)을 넣어 정지 시 떨림과 전력 소모를 줄였다.</li></ol><h3 id="41cd0408-fe32-81dc-9b24-f15424e881d2" class="" dir="auto">5. 수학, 공학, 과학적 원리 및 기능 분석</h3><h4 id="41cd0408-fe32-81ff-9391-eb8159150f85" class="" dir="auto">과학적 원리</h4><ul id="41cd0408-fe32-810d-a98c-d872dfaef5c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>전동기의 회전 원리 (전류와 자기장)</strong>: 서보모터 안에는 작은 DC 모터가 들어 있다. 자석이 만드는 자기장 속에서 코일에 전류가 흐르면 도선이 자기력을 받아 회전하게 된다. 전류의 방향이나 세기를 조절하면 모터가 도는 방향과 힘을 바꿀 수 있다.</li></ul><ul id="41cd0408-fe32-816d-a898-de4e6d59a7bb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>옴의 법칙과 전압 분배 (가변저항)</strong>: 가변저항 양 끝에 <span data-notion-inline-equation="5\text{V}" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">5</span><span class="mord text"><span class="mord">V</span></span></span></span></span></span> 전압을 걸어 두고 손잡이를 돌리면, 가운데 단자를 기준으로 양쪽 저항의 비율이 달라진다. 옴의 법칙(<span data-notion-inline-equation="V = IR" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span></span></span></span></span>)에 따라 저항 비율만큼 출력 전압이 <span data-notion-inline-equation="0\text{V}" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">0</span><span class="mord text"><span class="mord">V</span></span></span></span></span></span>에서 <span data-notion-inline-equation="5\text{V}" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">5</span><span class="mord text"><span class="mord">V</span></span></span></span></span></span> 사이로 나뉘어 아두이노로 전달된다.</li></ul><h4 id="41cd0408-fe32-8195-a337-d97f69e59d7d" class="" dir="auto">공학적 원리</h4><ul id="41cd0408-fe32-81d9-8959-f9e4ac16a4fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>자동화 시스템의 4단계 순환 (인풋-과정-아웃풋-피드백)</strong>: 본 시스템은 <strong>인풋</strong>(가변저항 전압 입력) → <strong>과정</strong>(아두이노의 평균 계산 및 각도 변환) → <strong>아웃풋</strong>(서보모터 PWM 신호 출력 및 관절 회전) → <strong>피드백</strong>(서보모터 내부의 각도 감지기가 목표 각도와 현재 각도를 비교해 오차를 줄임)의 순환 구조로 작동한다.</li></ul><ul id="41cd0408-fe32-819d-8f6f-c7198375f17a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>PWM(펄스 폭 변조) 신호 제어</strong>: 아두이노는 <span data-notion-inline-equation="20\text{ms}" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">20</span><span class="mord text"><span class="mord">ms</span></span></span></span></span></span>(1초에 50번)마다 짧은 전기 신호(펄스)를 보내는데, 이 신호가 켜져 있는 시간(<span data-notion-inline-equation="0.5\text{ms} \sim 2.5\text{ms}" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.5</span><span class="mord text"><span class="mord">ms</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2.5</span><span class="mord text"><span class="mord">ms</span></span></span></span></span></span>)의 길이에 따라 서보모터가 <span data-notion-inline-equation="0^\circ" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6741em;"></span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span></span>부터 <span data-notion-inline-equation="180^\circ" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6741em;"></span><span class="mord">18</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span></span>까지 목표 각도를 알아듣고 움직인다.</li></ul><h4 id="41cd0408-fe32-8119-89dc-e2a44d8876b0" class="" dir="auto">수학적 원리</h4><ul id="41cd0408-fe32-8114-9c48-ff840f7d2fb4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>일차함수와 대응 관계 (map 함수, 공통수학2 · 함수와 그래프)</strong>: 아두이노는 <span data-notion-inline-equation="0\text{V} \sim 5\text{V}" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">0</span><span class="mord text"><span class="mord">V</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">5</span><span class="mord text"><span class="mord">V</span></span></span></span></span></span> 전압을 <span data-notion-inline-equation="0" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>부터 <span data-notion-inline-equation="1023" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1023</span></span></span></span></span>까지의 정수 <span data-notion-inline-equation="x" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span>로 읽는다. 이를 각도 <span data-notion-inline-equation="y" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span></span></span></span>(<span data-notion-inline-equation="0^\circ \sim 180^\circ" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6741em;"></span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6741em;"></span><span class="mord">18</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span></span>)로 바꾸는 map() 함수는 두 점 <span data-notion-inline-equation="(0, 0)" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span></span>과 <span data-notion-inline-equation="(1023, 180)" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1023</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">180</span><span class="mclose">)</span></span></span></span></span>을 지나는 일차함수 <span data-notion-inline-equation="y = \frac{180}{1023}x" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1023</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">180</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord mathnormal">x</span></span></span></span></span>의 일대일대응 원리를 이용한 것이다.</li></ul><ul id="41cd0408-fe32-81ab-8b41-fa1eaf8d6043" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>삼각함수를 이용한 로봇팔 위치 계산 (대수 · 삼각함수)</strong>: 상완의 길이를 <span data-notion-inline-equation="L_1" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>, 전완의 길이를 <span data-notion-inline-equation="L_2" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>, 지면과 이루는 각도를 각각 <span data-notion-inline-equation="\theta_1, \theta_2" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>라고 하면, 삼각함수의 정의에 의해 로봇팔 끝부분이 뻗은 가로 거리 <span data-notion-inline-equation="r" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span></span></span></span></span>과 높이 <span data-notion-inline-equation="h" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span></span>는 다음과 같이 구할 수 있다.<figure id="41cd0408-fe32-81aa-b7af-e3a4b2778c6a" class="equation" data-notion-equation="r = L_1 \cos\theta_1 + L_2 \cos\theta_2, \quad h = L_1 \sin\theta_1 + L_2 \sin\theta_2" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div></figure></li></ul><ul id="41cd0408-fe32-818d-bf5a-e57ae96ea49d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>돌림힘(토크)과 삼각함수 (대수 · 삼각함수 &amp; 물리학)</strong>: 관절에서 거리 <span data-notion-inline-equation="r" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span></span></span></span></span>만큼 떨어진 곳에 무게 <span data-notion-inline-equation="F = mg" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">m</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span></span></span></span></span>가 걸릴 때 관절이 버텨야 하는 힘(돌림힘)은 <span data-notion-inline-equation="\tau = r F \sin\theta" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span></span></span></span></span>이다. 팔을 수평으로 완전히 뻗었을 때(<span data-notion-inline-equation="\theta = 90^\circ, \sin 90^\circ = 1" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8686em;vertical-align:-0.1944em;"></span><span class="mord">9</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">9</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>) 가장 큰 힘이 걸리므로, 이 최대치를 버틸 수 있는 모터를 골라야 팔이 처지지 않는다.</li></ul><ul id="41cd0408-fe32-810e-8471-cc656dcf6447" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>수열의 합과 변화율 완화 (대수 · 수열 &amp; 미적분Ⅰ · 미분)</strong>: 순간적인 노이즈로 센서값의 평균변화율이 급격히 커지는 것을 막기 위해 최근 10개 항의 합 <span data-notion-inline-equation="\sum_{k=1}^{10} a_k" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2537em;vertical-align:-0.2997em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.954em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>를 <span data-notion-inline-equation="10" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span></span></span></span></span>으로 나눈 이동평균을 구하였다. 이를 통해 일시적인 오차를 걸러내고 전체적인 움직임의 추세만 부드럽게 따라가도록 설계하였다.</li></ul><h3 id="41cd0408-fe32-8145-9ba7-fd69bafbbb36" class="" dir="auto">6. 본 프로젝트를 진행하면서 느낀점, 깨달은점</h3><p id="41cd0408-fe32-8183-8425-dce8745a1a49" class="" dir="auto">처음에는 단순히 아두이노에 부품과 선만 연결하고 코드를 넣으면 로봇팔이 완벽하게 움직일 것이라 생각하였다. 하지만 회로를 설계하면서 모터 4개가 동시에 움직일 때 필요한 전류가 아두이노 보드가 감당할 수 있는 한계를 넘는다는 사실을 알게 되었고, 외부 전원과 공통 접지(GND) 연결이 얼마나 중요한지 깨달았다. 또한 코드에서도 단순히 값을 읽어 바로 모터에 전달하기보다 이동평균과 데드밴드 같은 작은 조건을 추가하는 것만으로 모터의 떨림이 크게 줄어드는 것을 보며, 하드웨어와 소프트웨어가 서로 보완해야 안정적인 자동화 시스템이 완성된다는 점을 느꼈다.</p><h3 id="41cd0408-fe32-81db-abeb-d93f7115a6a7" class="" dir="auto">7. 추후 개선하고 싶은점</h3><ul id="41cd0408-fe32-812c-b897-ed7bb1c20317" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>동작 기억 및 자동 반복 기능 추가</strong>: 지금은 사람이 가변저항을 돌려야 움직이지만, 버튼을 추가해 특정 동작 순서를 배열에 저장해 두었다가 버튼 한 번으로 로봇팔이 스스로 반복 작업을 하도록 개선하고 싶다.</li></ul><ul id="41cd0408-fe32-8140-9125-f0ec46673bc8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>거리 센서 연동 완전 자동화</strong>: 로봇팔 집게 근처에 초음파 센서나 적외선 센서를 달아, 물체가 다가오면 사람의 조작 없이도 자동으로 물체를 감지하고 집어서 옮기는 시스템으로 발전시키고 싶다.</li></ul></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
